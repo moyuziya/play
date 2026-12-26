@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YU MO Playables · Daily Instant Mini-Games by YU MO AI LAB</title>
+  <meta name="description" content="Play free 60-second handcrafted interactive micro-games daily by YU MO AI LAB (墨羽AI工作室). Zero downloads, tactile Web Audio, instant shareable receipts.">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <img class="brand-emblem" src="./assets/emblem.webp" alt="YU MO AI LAB" width="38" height="38">
+        <div>
+          <div class="brand-title" data-i18n="brandTitle">YU MO Playables</div>
+          <div class="brand-sub" data-i18n="brandSub">Daily Instant Micro-Games · YU MO AI LAB</div>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="studio-pill-link" href="https://moyuziya.github.io/studio-portfolio/" target="_blank" rel="noopener noreferrer" data-i18n="studioNavBtn">Studio Website →</a>
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-opt" data-lang="en">EN</button>
+          <button type="button" class="lang-opt" data-lang="zh-Hans">简中</button>
+          <button type="button" class="lang-opt" data-lang="zh-Hant">繁中</button>
+          <button type="button" class="lang-opt" data-lang="ja">日本語</button>
+          <button type="button" class="lang-opt" data-lang="ko">한국어</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge" data-i18n="heroBadge">NEW PLAYABLES DAILY · ZERO DOWNLOADS</span>
+      <h1 data-i18n="heroHeading">60-Second Playables You Can't Stop Retrying</h1>
+      <p class="hero-desc" data-i18n="heroDesc">Built daily by YU MO AI LAB (墨羽AI工作室). Crisp tactile audio, 1-second mechanics, seasonal surprises, and instant score cards made to dare your friends.</p>
+
+      <!-- Prominent Official Studio Portfolio Introduction & Jump Card -->
+      <div class="studio-spotlight">
+        <div class="spotlight-left">
+          <img class="spotlight-emblem" src="./assets/emblem.webp" alt="YU MO AI LAB Emblem" width="52" height="52">
+          <div>
+            <div class="spotlight-eyebrow" data-i18n="spotEyebrow">CREATED BY YU MO AI LAB · 墨羽AI工作室</div>
+            <h2 class="spotlight-title" data-i18n="spotTitle">Independent Steam / iOS Games, Apple-Native Apps &amp; AI Craft</h2>
+            <p class="spotlight-desc" data-i18n="spotDesc">Small experiments, real builds. Visit our official studio home to explore our flagship games, Apple apps, soundtracks, and enterprise AI-native transformations.</p>
+          </div>
+        </div>
+        <a class="spotlight-cta" href="https://moyuziya.github.io/studio-portfolio/" target="_blank" rel="noopener noreferrer" data-i18n="spotCta">Visit Official Studio Site →</a>
+      </div>
+    </section>
+
+    <section class="arcade-section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" data-i18n="arcadeKicker">INSTANT PLAY ARCADE</div>
+          <h2 class="section-title" data-i18n="arcadeTitle">Tap Any Card to Play Right Now</h2>
+        </div>
+        <div class="game-count-pill" id="gameCountPill">7 Playables Live</div>
+      </div>
+
+      <!-- Multi-Platform Quick Filter Strip -->
+      <div class="platform-filter-bar" id="platformFilterBar" role="tablist" aria-label="Filter by Platform"></div>
+
+      <div id="gamesGrid" class="games-grid"></div>
+    </section>
+
+    <!-- Multi-Platform Arrival & Scan-to-Play-in-App Modal -->
+    <div id="platformModal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" hidden>
+      <div class="qr-modal-backdrop" data-close-modal="true"></div>
+      <div class="qr-modal-sheet">
+        <div class="qr-modal-head">
+          <div class="qr-modal-game">
+            <img id="qrModalCover" class="qr-modal-cover" src="" alt="" width="56" height="56">
+            <div>
+              <div class="qr-modal-eyebrow" id="qrModalEyebrow">PLAY ON ANY PLATFORM · 扫码直达各平台 App</div>
+              <h3 class="qr-modal-title" id="qrModalTitle"></h3>
+            </div>
+          </div>
+          <button type="button" class="qr-modal-close" id="qrModalClose" aria-label="Close">✕</button>
+        </div>
+        <div id="qrModalGrid" class="qr-modal-grid"></div>
+        <div class="qr-modal-toast" id="qrModalToast" hidden></div>
+      </div>
+    </div>
+
+    <section class="socials-bar">
+      <div class="socials-label" data-i18n="socialsTitle">Follow Daily Drops Across Platforms</div>
+      <div class="socials-links">
+        <a href="https://www.tiktok.com/@yumo_ai_lab" target="_blank" rel="noopener noreferrer">TikTok · @yumo_ai_lab</a>
+        <a href="https://www.youtube.com/channel/UC5tWTm619l36cYNG2BTCDPg" target="_blank" rel="noopener noreferrer">YouTube · @YuMoAILab</a>
+        <a href="https://space.bilibili.com/38190304" target="_blank" rel="noopener noreferrer">Bilibili · 墨羽AI工作室</a>
+        <span class="social-chip">小红书 · 495286617</span>
+        <span class="social-chip">抖音 · 990588775</span>
+        <a href="https://github.com/moyuziya" target="_blank" rel="noopener noreferrer">GitHub · @moyuziya</a>
+        <a href="mailto:moyuziya@163.com">moyuziya@163.com</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Central Live Dual-Row Studio Cross-Promo Marquee -->
+  <section class="marquee-wrap" aria-label="More Works from YU MO AI LAB">
+    <div id="studio-portfolio" data-studio-portfolio data-current-slug="yumo-playables" data-theme="yumo-atelier"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 YU MO AI LAB · 墨羽AI工作室</span>
+      <nav class="footer-nav">
+        <a href="https://moyuziya.github.io/studio-portfolio/" target="_blank" rel="noopener noreferrer" data-i18n="ftStudio">Studio Home</a>
+        <a href="./privacy/" data-i18n="ftPrivacy">Privacy</a>
+        <a href="./support/" data-i18n="ftSupport">Support</a>
+        <a href="./press/" data-i18n="ftPress">Press Kit</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./games-manifest.js"></script>
+  <script src="./platform-links.js"></script>
+  <script src="./hub.js"></script>
+  <script src="https://moyuziya.github.io/studio-portfolio/widget.js" defer></script>
+  <script src="https://moyuziya.github.io/studio-portfolio/telemetry.js" data-site="yumo-playables" defer></script>
+</body>
+</html>

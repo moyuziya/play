@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <link rel="icon" href="./hero-kbd.webp" />
+  <title>无字母盲打键盘 · 11章330词双人PK客制化大师</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="theme-ivory">
+  <div class="app-shell" id="app-shell">
+    <div class="main-col" id="main-col">
+    <!-- Studio Hardware Hero Stage -->
+    <header class="hero-stage" id="hero-stage">
+      <img class="hero-stage-img" src="./hero-kbd.webp" alt="Custom Blank Mechanical Keyboard" />
+      <div class="brand-titles">
+        <div class="brand-kicker" id="ui-rank-kicker">盲打新手 · 0/66★ · 键帽币 60</div>
+        <div class="brand-name" id="ui-app-title">无字母盲打键盘</div>
+        <div class="brand-sub" id="ui-app-sub">客制化无刻盲打实验室</div>
+      </div>
+      <div class="hero-right">
+        <button class="daily-pill is-active" id="btn-daily" type="button">今日5词</button>
+        <button class="icon-btn" id="btn-mute" type="button" aria-label="静音开关">
+          <svg id="icon-sound-on" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="icon-sound-off" class="icon-svg is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Visible Daily Streak & Milestone Chest Hook Strip -->
+    <div class="daily-hook-strip" id="ui-daily-hook">今日5词未破 (+90起) · 连签 0天 · 3天+180 / 7天+420</div>
+
+    <!-- Metrics & Switcher Strip -->
+    <div class="metrics-bar">
+      <div class="metric-group">
+        <span><span id="lbl-score">总分</span> <strong class="metric-val" id="ui-score">0</strong></span>
+        <span><span id="lbl-round">本轮</span> <strong class="metric-val" id="ui-round">1/5</strong></span>
+        <span class="metric-hearts is-hidden" id="ui-hearts">♥♥♥</span>
+        <span class="metric-combo is-hidden" id="ui-combo">连2</span>
+      </div>
+      <div class="metric-actions">
+        <button class="pill-btn only-landscape" id="btn-land-duel" type="button">双人PK</button>
+        <button class="pill-btn only-landscape" id="btn-land-mute" type="button" aria-label="静音开关">静音</button>
+        <button class="pill-btn is-gold" id="btn-lab" type="button">工坊<span class="tab-dot is-hidden" id="dot-lab"></span></button>
+        <button class="pill-btn" id="btn-sound" type="button">轴体 01</button>
+        <button class="pill-btn" id="btn-mode-top" type="button">26键 ⇄</button>
+      </div>
+    </div>
+
+    <!-- Quick Mode / Chapter Strip -->
+    <div class="pack-strip" id="pack-strip"></div>
+
+    <!-- Prompt, #1 Champion Shadow Bar, Sandbox Wave & Reveal Arena -->
+    <section class="prompt-card" id="prompt-card">
+      <div class="boss-strip is-hidden" id="ui-boss-bar">
+        <div class="boss-fill" id="ui-boss-fill"></div>
+        <span class="boss-text" id="ui-boss-text"></span>
+      </div>
+      <div class="mod-pill is-hidden" id="ui-mod-badge"></div>
+      <div class="relay-pill is-hidden" id="ui-relay-tag"></div>
+      <div class="word-head">
+        <div class="prompt-word" id="ui-word">又加班</div>
+        <span class="word-delta is-hidden" id="ui-delta">全中 +20</span>
+      </div>
+      <div class="wave-box is-hidden" id="ui-wave-box" aria-hidden="true">
+        <span class="wave-bar wb-1"></span>
+        <span class="wave-bar wb-2"></span>
+        <span class="wave-bar wb-3"></span>
+        <span class="wave-bar wb-4"></span>
+        <span class="wave-bar wb-5"></span>
+      </div>
+      <div class="slots-area" id="ui-slots"></div>
+      <div class="prompt-meta" id="ui-meta">全拼 9 键位 · 0/9</div>
+      <div class="gear-spec-pill" id="ui-gear-pill">象牙黄铜 · 01 麻将音·石子轴 · FR4 均衡</div>
+      <div class="prompt-roast is-hidden" id="ui-roast"></div>
+    </section>
+
+    <!-- CNC Machined Blank Mechanical Keyboard -->
+    <section class="keyboard-tray" id="keyboard-tray">
+      <div class="chassis-brass-strip" aria-hidden="true"></div>
+      <i class="chassis-screw sc-tl" aria-hidden="true"></i>
+      <i class="chassis-screw sc-tr" aria-hidden="true"></i>
+      <i class="chassis-screw sc-bl" aria-hidden="true"></i>
+      <i class="chassis-screw sc-br" aria-hidden="true"></i>
+      <div class="kbd-plate">
+        <div class="kbd-rows" id="kbd-rows"></div>
+      </div>
+      <div class="legend-strip">
+        <div class="legend-items">
+          <span class="legend-item"><i class="dot dot-hit"></i><span id="lg-hit">命中</span></span>
+          <span class="legend-item"><i class="dot dot-near"></i><span id="lg-near">偏一键</span></span>
+          <span class="legend-item"><i class="dot dot-far"></i><span id="lg-far">偏远</span></span>
+          <span class="legend-item"><i class="dot dot-miss"></i><span id="lg-miss">漏按</span></span>
+          <span class="legend-item" id="lg-homing">F/J 定位</span>
+        </div>
+        <button class="nine-bksp-btn is-hidden" id="btn-nine-bksp" type="button">⌫ 退格</button>
+      </div>
+    </section>
+
+    <!-- Main Action Row -->
+    <div class="controls-row">
+      <button class="ctrl-btn" id="btn-left-action" type="button">重打本词</button>
+      <button class="ctrl-btn" id="btn-right-action" type="button">双人盲打 PK →</button>
+    </div>
+
+    <!-- Quick Equipped Keycap Theme Strip -->
+    <div class="theme-row" id="theme-row"></div>
+    </div>
+
+    <!-- Desktop Studio Side Panel (visible >=960px only; zero mobile impact) -->
+    <aside class="desktop-studio-panel" id="desktop-studio-panel" aria-label="客制化外设监控台">
+      <div class="desk-panel-head">
+        <div class="desk-panel-title" id="desk-panel-title">客制化外设监控台</div>
+        <div class="desk-panel-sub" id="desk-panel-sub">实时声学配置 · 26键生涯精准热力图</div>
+      </div>
+      <div class="desk-rig-card" id="desk-rig-card"></div>
+      <div class="desk-hm-wrap" id="desk-hm-wrap"></div>
+      <div class="desk-quick-wrap" id="desk-quick-wrap"></div>
+    </aside>
+  </div>
+
+  <!-- Face-to-Face 2P Split-Screen 9-Key Battle Arena -->
+  <div class="duel-arena is-hidden" id="duel-arena">
+    <!-- Top Half: P2 (Flipped 180deg for Face-to-Face Mobile Play) -->
+    <section class="duel-half is-p2" id="duel-half-p2">
+      <div class="duel-hud">
+        <div class="duel-player-tag is-p2-tag">
+          <span id="d2-lbl">2P</span>
+          <strong class="duel-score-num" id="d2-score">0</strong>
+        </div>
+        <div class="duel-word-inline" id="d2-word">已老实了</div>
+        <button class="duel-bksp-btn" id="d2-bksp" type="button">⌫</button>
+      </div>
+      <div class="duel-slots-row" id="d2-slots"></div>
+      <div class="duel-status" id="d2-status"></div>
+      <div class="duel-pad" id="d2-pad"></div>
+    </section>
+
+    <!-- Center Referee Divider Bar -->
+    <div class="duel-center-bar">
+      <div class="duel-center-left">
+        <button class="duel-bar-btn" id="btn-duel-exit" type="button">退出</button>
+        <button class="duel-bar-btn is-icon" id="btn-duel-mute" type="button" aria-label="静音">音</button>
+      </div>
+      <div class="duel-center-meta">
+        <span class="duel-round-pill" id="duel-round-pill">第 1/5 词</span>
+        <span class="duel-timer-pill is-hidden" id="duel-timer-pill">5s</span>
+      </div>
+      <button class="duel-bar-btn is-gold is-invisible" id="btn-duel-next" type="button">下一词 →</button>
+    </div>
+
+    <!-- Bottom Half: P1 (Normal Upright) -->
+    <section class="duel-half is-p1" id="duel-half-p1">
+      <div class="duel-hud">
+        <div class="duel-player-tag is-p1-tag">
+          <span id="d1-lbl">1P</span>
+          <strong class="duel-score-num" id="d1-score">0</strong>
+        </div>
+        <div class="duel-word-inline" id="d1-word">已老实了</div>
+        <button class="duel-bksp-btn" id="d1-bksp" type="button">⌫</button>
+      </div>
+      <div class="duel-slots-row" id="d1-slots"></div>
+      <div class="duel-status" id="d1-status"></div>
+      <div class="duel-pad" id="d1-pad"></div>
+    </section>
+  </div>
+
+  <!-- 2P Duel Mode Picker Modal -->
+  <div class="modal-mask is-hidden" id="modal-duel-pick" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="lab-head-info">
+          <div class="modal-title" id="duel-pick-title">双人盲打竞速 · 谁来请奶茶</div>
+          <div class="modal-sub" id="duel-pick-sub">同题 5 词热梗盲打对决，结束后吐出双人翻车小票</div>
+        </div>
+        <button class="pill-btn" id="btn-duel-pick-close" type="button">关闭</button>
+      </div>
+      <div class="duel-pick-list" id="duel-pick-list"></div>
+    </div>
+  </div>
+
+  <!-- 2P Relay Anti-Peek Handoff Modal -->
+  <div class="modal-mask is-hidden" id="modal-duel-handoff" role="dialog" aria-modal="true">
+    <div class="modal-card handoff-card">
+      <div class="rc-series" id="handoff-series">双人同机轮打 PK</div>
+      <div class="modal-title" id="handoff-title">1P 已完赛 · 准备交接给 2P</div>
+      <div class="modal-sub" id="handoff-sub">1P 成绩与翻车记录已保密锁定，请把手机递给 2P 挑战同题 5 词！</div>
+      <button class="ctrl-btn is-primary" id="btn-handoff-go" type="button">我是 2P，开始盲打 →</button>
+    </div>
+  </div>
+
+  <!-- 2P VS Duel Receipt Modal (Single-Screen) -->
+  <div class="modal-mask is-hidden" id="modal-duel-report" role="dialog" aria-modal="true">
+    <div class="modal-card receipt-card duel-receipt-card">
+      <div class="rc-series" id="dr-series">墨羽 · 双人盲打鉴定局</div>
+      <div class="rc-top">
+        <div>
+          <div class="modal-title" id="dr-title">双人盲打对决鉴定书</div>
+          <div class="modal-sub" id="dr-sub">同题 5 词盲打实战对比</div>
+        </div>
+        <div class="rc-stamp is-duel-stamp" id="dr-penalty">2P 请喝奶茶</div>
+      </div>
+      <div class="dr-winner-banner" id="dr-winner">1P 获胜！</div>
+      <div class="rc-caps-banner is-hidden" id="dr-caps-banner"></div>
+      <div class="dr-cols">
+        <div class="dr-col is-p1-col" id="dr-p1-col">
+          <div class="dr-col-head" id="dr-p1-name">1P</div>
+          <div class="dr-col-acc" id="dr-p1-acc">92.4%</div>
+          <div class="dr-col-meta" id="dr-p1-meta">85分 · 4.2键/s</div>
+          <div class="dr-col-worst" id="dr-p1-worst"></div>
+        </div>
+        <div class="dr-col is-p2-col" id="dr-p2-col">
+          <div class="dr-col-head" id="dr-p2-name">2P</div>
+          <div class="dr-col-acc" id="dr-p2-acc">78.6%</div>
+          <div class="dr-col-meta" id="dr-p2-meta">60分 · 3.8键/s</div>
+          <div class="dr-col-worst" id="dr-p2-worst"></div>
+        </div>
+      </div>
+      <div class="rc-history" id="dr-history"></div>
+      <textarea class="share-box is-hidden" id="dr-share-box" readonly rows="2"></textarea>
+      <div class="rc-extra-actions">
+        <button id="btn-dr-share" type="button">晒双人翻车战书</button>
+      </div>
+      <div class="rc-actions-row">
+        <button class="ctrl-btn" id="btn-dr-solo" type="button">回单人模式</button>
+        <button class="ctrl-btn is-primary" id="btn-dr-rematch" type="button">再来一局 PK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Tab Custom Keycap Lab Modal (11 Chapters & Endless / 12 Keycap Themes + 12 Switches x 3 Plates / 20 Bounties) -->
+  <div class="modal-mask is-hidden" id="modal-lab" role="dialog" aria-modal="true">
+    <div class="modal-card lab-card">
+      <div class="modal-head">
+        <div class="lab-head-info">
+          <div class="modal-title" id="lab-title">客制化外设工坊 · 11章330词</div>
+          <div class="modal-sub" id="lab-sub">盲打新手 · 0/66★ · 键帽币 60</div>
+        </div>
+        <button class="pill-btn" id="btn-lab-close" type="button">关闭</button>
+      </div>
+      <div class="lab-tabs">
+        <button class="lab-tab is-active" id="tab-lab-chapters" type="button">11大章节</button>
+        <button class="lab-tab" id="tab-lab-gear" type="button">键帽与轴体</button>
+        <button class="lab-tab" id="tab-lab-bounties" type="button">20项悬赏<span class="tab-dot is-hidden" id="dot-tab-bounties"></span></button>
+      </div>
+      <div class="lab-toast is-hidden" id="lab-toast"></div>
+      <div class="lab-mode-row" id="lab-mode-row"></div>
+      <div class="lab-list" id="lab-list"></div>
+    </div>
+  </div>
+
+  <!-- Exam / Endless Survival Receipt Modal -->
+  <div class="modal-mask is-hidden" id="modal-report" role="dialog" aria-modal="true">
+    <div class="modal-card receipt-card">
+      <div class="rc-series" id="rc-series">墨羽 · 客制化外设实验室</div>
+      <div class="rc-top">
+        <div>
+          <div class="modal-title" id="rc-title">肌肉记忆盲打鉴定书</div>
+          <div class="modal-sub" id="rc-sub">墨羽外设实验室 · 真实键位几何测算</div>
+        </div>
+        <div class="rc-stamp" id="rc-stamp">盲打键神</div>
+      </div>
+      <div class="rc-hero">
+        <div class="rc-acc" id="rc-acc">96.4%</div>
+        <div class="rc-rank" id="rc-rank">S+</div>
+      </div>
+      <div class="rc-pb-badge is-hidden" id="rc-pb"></div>
+      <div class="rc-boss-badge is-hidden" id="rc-boss-badge"></div>
+      <div class="rc-caps-banner is-hidden" id="rc-caps-banner"></div>
+      <div class="rc-stats">
+        <div class="rc-stat"><div class="rc-stat-k" id="rc-k-score">总得分</div><div class="rc-stat-v" id="rc-v-score">88</div></div>
+        <div class="rc-stat"><div class="rc-stat-k" id="rc-k-speed">手速(键/秒)</div><div class="rc-stat-v" id="rc-v-speed">4.6</div></div>
+        <div class="rc-stat"><div class="rc-stat-k" id="rc-k-perf">全中词数</div><div class="rc-stat-v" id="rc-v-perf">4/5</div></div>
+      </div>
+      <div class="rc-drift" id="rc-drift"></div>
+      <div class="rc-worst-card is-hidden" id="rc-worst-card"></div>
+      <div class="rc-history" id="rc-history"></div>
+      <textarea class="share-box is-hidden" id="share-box" readonly rows="2"></textarea>
+      <div class="rc-extra-actions">
+        <button id="btn-rc-share" type="button">晒翻车战绩去挑战</button>
+        <button id="btn-rc-rank" class="is-hidden" type="button">周榜</button>
+        <button id="btn-rc-reward" class="is-hidden" type="button">赞赏</button>
+      </div>
+      <div class="rc-actions-row">
+        <button class="ctrl-btn" id="btn-rc-flip" type="button">切9键</button>
+        <button class="ctrl-btn is-gold-outline" id="btn-rc-lab" type="button">工坊<span class="tab-dot is-hidden" id="dot-rc-lab"></span></button>
+        <button class="ctrl-btn is-primary" id="btn-rc-replay" type="button">再来一局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Weekly Leaderboard Modal -->
+  <div class="modal-mask is-hidden" id="modal-rank" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="rank-title">无字母盲打 · 本周键神榜</div>
+        <button class="pill-btn" id="btn-rank-close" type="button">关闭</button>
+      </div>
+      <div class="rank-mine" id="rank-mine">我的名次：加载中...</div>
+      <div class="rank-list" id="rank-list"></div>
+    </div>
+  </div>
+
+  <canvas class="poster-canvas" id="rc-poster-canvas" width="750" height="960" aria-hidden="true"></canvas>
+  <div class="toast-banner" id="ui-toast"></div>
+
+  <script src="./xhs-bridge.js"></script>
+  <script src="./locale.js"></script>
+  <script src="./campaign-data.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="./engine.js"></script>
+  <script src="../../hub-bar.js"></script>
+</body>
+</html>

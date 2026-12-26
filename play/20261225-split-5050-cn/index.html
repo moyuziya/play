@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <link rel="icon" href="./walnut-board.webp" />
+  <title>一刀分一半 · 三星刀神 30道菜90★</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="theme-bakery">
+  <div id="bgLayer" class="bg-layer" aria-hidden="true"></div>
+
+  <main id="safeStage" class="safe-stage">
+    <!-- 2P Face-Off Top Console (Blue P2, rotated 180 deg, strictly below notch/capsule!) -->
+    <section id="duelTopBar" class="duel-bar duel-bar-top hidden" aria-label="蓝方操作台">
+      <div class="duel-bar-head">
+        <span id="duelP2Name" class="duel-pname is-p2">蓝方</span>
+        <span id="duelP2Dots" class="duel-dots">○ ○</span>
+        <span id="duelP2Stat" class="duel-pstat">待抢切</span>
+        <button id="duelExitTopBtn" class="duel-mini-exit" type="button">退出</button>
+      </div>
+      <div id="duelP2Alert" class="duel-alert-strip hidden"></div>
+      <button id="duelP2SliceBtn" class="duel-slice-btn is-p2" type="button">蓝方落刀！</button>
+    </section>
+
+    <header class="hud-top">
+      <div class="title-wrap">
+        <div id="rankKicker" class="rank-kicker">学徒切墩 · 0/90★ · 刀币 60</div>
+        <div class="title-line">
+          <span id="gameTitle" class="game-title">一刀分一半</span>
+          <span id="roundPill" class="round-pill">1 / 5</span>
+          <span id="endlessHearts" class="endless-hearts hidden">♥♥♥</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="atelierBtn" class="pill-btn gold-pill" type="button">工坊<span id="dotAtelier" class="tab-dot hidden"></span></button>
+        <button id="bladeBtn" class="pill-btn" type="button">名刀</button>
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="声音开关">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="dailyHookStrip" class="daily-hook-strip">今日5刀未破 (+90起) · 连签 0天 · 3天+180 / 7天+420</div>
+
+    <section id="boardShell" class="board-shell">
+      <div class="board-meta">
+        <span id="itemName" class="item-name">圣诞树根蛋糕</span>
+        <div class="meta-chips">
+          <button id="deckDailyBtn" class="meta-btn daily-on" type="button">今日5刀</button>
+          <button id="deckEndlessBtn" class="meta-btn endless-btn" type="button">无尽</button>
+          <button id="deckDuelBtn" class="meta-btn duel-btn" type="button">双人PK</button>
+        </div>
+      </div>
+      <div id="canvasWrap" class="canvas-wrap">
+        <canvas id="gameCanvas"></canvas>
+        <div id="blindBanner" class="blind-banner hidden">记住轮廓 1.5s</div>
+        <div id="spinBadge" class="spin-badge hidden">转盘旋转中 · 抓准切角！</div>
+        <div id="duelCenterBanner" class="duel-center-banner hidden"></div>
+        <div id="whiffToast" class="whiff-toast hidden">切空啦！请穿过主体</div>
+        <div id="tapCoach" class="tap-coach">点菜板直接落刀 · 目标 50.00%</div>
+        <div id="uiToast" class="ui-toast"></div>
+      </div>
+    </section>
+
+    <section id="meterCard" class="meter-card">
+      <div class="meter-labels">
+        <span id="youReadout" class="side-you">你 50.00%</span>
+        <span id="deltaBadge" class="delta-badge">待落刀</span>
+        <span id="themReadout" class="side-them">对象 50.00%</span>
+      </div>
+      <div class="meter-track">
+        <div id="meterFillYou" class="meter-fill-you"></div>
+        <div class="meter-center-mark"></div>
+      </div>
+      <div id="meterFoot" class="meter-foot">
+        <span id="roundRoast" class="round-roast">今日全网同题 5 刀，测测你是端水战神还是偷吃惯犯</span>
+        <button id="cashOutBtn" class="cashout-btn hidden" type="button">结束结算</button>
+        <button id="nextBtn" class="next-btn hidden" type="button">下一刀 →</button>
+      </div>
+    </section>
+
+    <div class="dock-row">
+      <button id="targetCycleBtn" class="dock-btn" type="button">分：对象</button>
+      <button id="themeCycleBtn" class="dock-btn" type="button">圣诞跨年</button>
+      <button id="modeToggleBtn" class="dock-btn" type="button">快刀落点</button>
+      <button id="quickResetBtn" class="dock-icon-btn" type="button" aria-label="重切本刀">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 2P Face-Off Bottom Console (Red P1, upright) -->
+    <section id="duelBottomBar" class="duel-bar duel-bar-bottom hidden" aria-label="红方操作台">
+      <button id="duelP1SliceBtn" class="duel-slice-btn is-p1" type="button">红方落刀！</button>
+      <div id="duelP1Alert" class="duel-alert-strip hidden"></div>
+      <div class="duel-bar-head">
+        <span id="duelP1Name" class="duel-pname is-p1">红方</span>
+        <span id="duelP1Dots" class="duel-dots">○ ○</span>
+        <span id="duelP1Stat" class="duel-pstat">待抢切</span>
+        <button id="duelExitBotBtn" class="duel-mini-exit" type="button">退出</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2P Duel Setup Modal -->
+  <div id="duelModal" class="duel-modal hidden" role="dialog" aria-modal="true">
+    <div class="duel-card">
+      <div class="atelier-head">
+        <div class="atelier-head-info">
+          <div id="duelModalTitle" class="atelier-title">双人抢切 PK · 谁输谁请客</div>
+          <div id="duelModalSub" class="atelier-sub">3局2胜零延迟对决 · 切完出热敏欠条</div>
+        </div>
+        <button id="duelModalCloseBtn" class="pill-btn" type="button">关闭</button>
+      </div>
+      <div class="duel-mode-grid">
+        <button id="pickDuelFaceBtn" class="duel-mode-opt is-active" type="button">
+          <div id="pickDuelFaceTitle" class="duel-mode-t">面对面抢切（桌面双人）</div>
+          <div id="pickDuelFaceDesc" class="duel-mode-d">蓝方在上(180°倒置) · 红方在下，先出神刀立刻给对手提速 +35%！</div>
+        </button>
+        <button id="pickDuelRelayBtn" class="duel-mode-opt" type="button">
+          <div id="pickDuelRelayTitle" class="duel-mode-t">递机同题接力（单手轮切）</div>
+          <div id="pickDuelRelayDesc" class="duel-mode-d">红方先切3道隐分题，再递给蓝方切同题，最后双线并排揭晓谁最黑心！</div>
+        </button>
+      </div>
+      <div id="duelWagerLabel" class="duel-wager-label">输家欠条赌注（写入热敏红章）</div>
+      <div id="duelWagerRow" class="duel-wager-row"></div>
+      <button id="duelStartBtn" class="primary-btn duel-start-cta" type="button">立刻开切！（3局2胜）</button>
+    </div>
+  </div>
+
+  <!-- Relay Pass-the-Phone Anti-Spoiler Handoff Overlay -->
+  <div id="relayHandoffOverlay" class="duel-modal hidden" role="dialog" aria-modal="true">
+    <div class="duel-card relay-card">
+      <div id="relayBadge" class="relay-badge">红方已封刀</div>
+      <div id="relayHandoffTitle" class="relay-title">红方 3 刀已封刀！</div>
+      <div id="relayHandoffSub" class="relay-sub">误差已加密封存，请把手机递给【蓝方】切完全相同的 3 道菜</div>
+      <button id="relayGoP2Btn" class="primary-btn duel-start-cta" type="button">我是蓝方 · 接刀开切 →</button>
+    </div>
+  </div>
+
+  <!-- 3-Tab Grand Chef Atelier Modal (30 Dishes 90★ / 6 Blades + 6 Boards / 18 Bounties) -->
+  <div id="atelierModal" class="atelier-modal hidden" role="dialog" aria-modal="true">
+    <div class="atelier-card">
+      <div class="atelier-head">
+        <div class="atelier-head-info">
+          <div id="atelierTitle" class="atelier-title">星级主厨工坊 · 30道菜</div>
+          <div id="atelierSub" class="atelier-sub">学徒切墩 · 0/90★ · 刀币 60</div>
+        </div>
+        <button id="atelierCloseBtn" class="pill-btn" type="button">关闭</button>
+      </div>
+      <div class="atelier-tabs">
+        <button id="tabAtelierMenu" class="atelier-tab is-active" type="button">30道菜谱</button>
+        <button id="tabAtelierGear" class="atelier-tab" type="button">名刀与砧板</button>
+        <button id="tabAtelierBounties" class="atelier-tab" type="button">20项悬赏<span id="dotTabBounties" class="tab-dot hidden"></span></button>
+      </div>
+      <div id="atelierSubRow" class="atelier-sub-row hidden"></div>
+      <div id="atelierList" class="atelier-list"></div>
+    </div>
+  </div>
+
+  <!-- Authentic Serrated Thermal Receipt Overlay -->
+  <div id="receiptOverlay" class="receipt-overlay hidden" aria-live="polite">
+    <div class="receipt-wrap">
+      <div class="receipt-teeth top" aria-hidden="true"></div>
+      <div class="receipt-paper">
+        <div class="receipt-head">
+          <div id="receiptBrand" class="receipt-brand">三星平分鉴定小票</div>
+          <div id="receiptSub" class="receipt-sub">墨羽主厨工坊 · 今日5刀</div>
+        </div>
+        <div class="receipt-score-row">
+          <div class="score-block">
+            <div id="receiptAvgLabel" class="score-k">综合端水指数</div>
+            <div id="receiptAvgVal" class="score-v">96.42%</div>
+            <div id="receiptBeatLine" class="beat-line"></div>
+          </div>
+          <div id="receiptStamp" class="receipt-stamp">端水战神</div>
+        </div>
+        <div id="rcPbBadge" class="rc-pb-badge hidden"></div>
+        <div id="rcChampBanner" class="rc-champ-banner hidden"></div>
+        <div id="rcCoinsBanner" class="rc-coins-banner hidden"></div>
+        <div class="receipt-mid">
+          <canvas id="miniProofCanvas"></canvas>
+          <div id="receiptRows" class="receipt-rows"></div>
+        </div>
+        <div id="receiptVerdict" class="receipt-verdict">嘴上说平分，刀比心诚实！</div>
+        <div id="receiptDare" class="receipt-dare">截图甩给对象：谁偏得多谁请喝奶茶</div>
+        <div class="receipt-barcode" aria-hidden="true"></div>
+        <textarea id="shareTextBox" class="share-text-box hidden" readonly="readonly" rows="2"></textarea>
+        <div class="receipt-extra-row">
+          <button id="copyResultBtn" class="share-copy-btn" type="button">晒神刀战绩去挑战</button>
+          <button id="rankOpenBtn" class="xhs-action-btn rank-btn hidden" type="button">全站榜</button>
+          <button id="rewardBtn" class="xhs-action-btn hidden" type="button">赞赏</button>
+        </div>
+        <div class="receipt-actions">
+          <button id="switchThemeBtn" class="ghost-btn" type="button">换主题</button>
+          <button id="rcAtelierBtn" class="ghost-btn gold-outline" type="button">工坊<span id="dotRcAtelier" class="tab-dot hidden"></span></button>
+          <button id="replayBtn" class="primary-btn" type="button">再来一局</button>
+        </div>
+      </div>
+      <div class="receipt-teeth bottom" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Optional Native Leaderboard Modal -->
+  <div id="rankModal" class="rank-modal hidden" aria-live="polite">
+    <div class="rank-card">
+      <div class="rank-head">
+        <span id="rankTitle" class="rank-title">本周端水排行榜</span>
+        <button id="rankCloseBtn" class="rank-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <div id="rankMine" class="rank-mine">我的名次：加载中...</div>
+      <div id="rankList" class="rank-list"></div>
+    </div>
+  </div>
+
+  <script src="./xhs-bridge.js"></script>
+  <script src="./season-pack.js"></script>
+  <script src="./locale.js"></script>
+  <script src="./campaign-data.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="./engine.js"></script>
+  <script src="../../hub-bar.js"></script>
+</body>
+</html>

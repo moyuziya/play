@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <link rel="icon" href="./tank-xmas.webp" />
+  <title>Aqua Rings: Collector · 30 Stages, 2P Brawl &amp; Lunar Koi</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="theme-snowglobe lang-en">
+  <div id="app" class="app">
+    <header class="hud-top solo-only">
+      <div class="brand-group">
+        <div id="rankKicker" class="rank-kicker">Shallow Rookie · 0/90★ · Pearls 60</div>
+        <div class="title-line">
+          <span class="game-title" id="gameTitle">Aqua Rings</span>
+          <span class="ring-pill" id="ringPill">0 / 8</span>
+          <span class="endless-hearts hidden" id="endlessHearts">♥♥♥</span>
+        </div>
+      </div>
+      <div class="top-right">
+        <button type="button" class="pill-btn gold-pill" id="vaultBtn">Vault<span id="dotVault" class="tab-dot hidden"></span></button>
+        <button type="button" class="pill-btn" id="jetBtn">Jets</button>
+        <button type="button" class="icon-btn" id="muteBtn" aria-label="Toggle Sound">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <svg id="iconSoundOff" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="dailyHookStrip" class="daily-hook-strip solo-only">Daily 30s (+90 Pearls) · 0d Streak · 3d +180 / 7d +420</div>
+
+    <!-- 2P Face-to-Face P2 Deck FIRST (outermost below notch, zero accidental exit overlap!) -->
+    <section id="pvpP2Deck" class="pump-deck pvp-p2-deck hidden">
+      <button type="button" class="pump-btn pump-p2-left" id="p2LeftBtn">
+        <span class="pump-dot"></span>
+        <span id="p2LeftLbl">RED L</span>
+      </button>
+      <button type="button" class="pump-btn sabotage-btn p2-sab" id="p2SabBtn" disabled>
+        <span id="p2SabLbl">VALVE 0%</span>
+      </button>
+      <button type="button" class="pump-btn pump-p2-right" id="p2RightBtn">
+        <span class="pump-dot"></span>
+        <span id="p2RightLbl">RED R</span>
+      </button>
+    </section>
+
+    <div id="pvpTopBar" class="pvp-top-bar hidden">
+      <span id="pvpP2Score" class="pvp-score p2">RED 0</span>
+      <span id="pvpTimer" class="pvp-timer">45.0s</span>
+      <span id="pvpP1Score" class="pvp-score p1">BLUE 0</span>
+      <button type="button" class="pvp-exit-btn" id="pvpExitBtn">Exit</button>
+    </div>
+
+    <main class="tank-shell" id="tankShell">
+      <div class="tank-header solo-only">
+        <span class="shell-name" id="shellName">Daily · Snow</span>
+        <div class="tank-chips">
+          <span class="timer-badge" id="timerBadge">30.00s</span>
+          <button type="button" class="meta-btn daily-on" id="modeDailyBtn">Daily</button>
+          <button type="button" class="meta-btn endless-btn" id="modeEndlessBtn">Endless</button>
+          <button type="button" class="meta-btn boss-btn" id="modeBossBtn">#1 Boss</button>
+        </div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="gameCanvas"></canvas>
+        <div id="bossBanner" class="boss-banner hidden">
+          <div class="boss-banner-row">
+            <span id="bossNameTag">#1 Abyss Monarch · Pace 0/9</span>
+            <span id="bossTargetTag">Limit 22.0s</span>
+          </div>
+          <div class="boss-race-track"><div id="bossRaceFill" class="boss-race-fill"></div></div>
+        </div>
+        <div class="combo-toast hidden" id="comboToast">HOOKED!</div>
+        <div class="hazard-badge hidden" id="hazardBadge">CROSS CURRENT</div>
+        <div class="tap-coach" id="tapCoach">Soft tap to aim · Mash to surge (8 rings)</div>
+        <div class="ui-toast" id="uiToast"></div>
+      </div>
+    </main>
+
+    <section class="pump-deck" id="pumpDeck">
+      <button type="button" class="pump-btn pump-left" id="pumpLeftBtn">
+        <span class="pump-dot"></span>
+        <span id="pumpLeftLabel">LEFT JET</span>
+      </button>
+      <button type="button" class="pump-btn sabotage-btn p1-sab hidden" id="p1SabBtn" disabled>
+        <span id="p1SabLbl">VALVE 0%</span>
+      </button>
+      <button type="button" class="pump-btn pump-right" id="pumpRightBtn">
+        <span class="pump-dot"></span>
+        <span id="pumpRightLabel">RIGHT JET</span>
+      </button>
+    </section>
+
+    <footer class="control-dock solo-only">
+      <button type="button" class="dock-btn" id="shellCycleBtn">Shell: Snow</button>
+      <div class="live-ring-bar" id="liveRingBar" aria-label="Live Ring Progress"></div>
+      <button type="button" class="dock-btn pvp-dock-btn" id="modePvpBtn">2P VS</button>
+      <button type="button" class="cashout-dock-btn hidden" id="cashOutBtn">Cash Out</button>
+      <button type="button" class="dock-btn icon-only" id="quickResetBtn" aria-label="Restart Run">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      </button>
+    </footer>
+  </div>
+
+  <div id="vaultModal" class="vault-modal hidden" role="dialog" aria-modal="true">
+    <div class="vault-card">
+      <div class="vault-head">
+        <div class="vault-head-info">
+          <div id="vaultTitle" class="vault-title">Deep-Sea Vault · 30 Stages</div>
+          <div id="vaultSub" class="vault-sub">Shallow Rookie · 0/90★ · Pearls 60</div>
+        </div>
+        <button id="vaultCloseBtn" class="pill-btn" type="button">Close</button>
+      </div>
+      <div class="vault-tabs">
+        <button id="tabVaultStages" class="vault-tab is-active" type="button">30 Stages</button>
+        <button id="tabVaultGear" class="vault-tab" type="button">Gear &amp; Jets</button>
+        <button id="tabVaultBounties" class="vault-tab" type="button">20 Bounties<span id="dotTabBounties" class="tab-dot hidden"></span></button>
+      </div>
+      <div id="vaultSubRow" class="vault-sub-row hidden"></div>
+      <div id="vaultList" class="vault-list"></div>
+    </div>
+  </div>
+
+  <section class="result-overlay hidden" id="resultOverlay" aria-live="polite">
+    <div class="result-card">
+      <div class="result-blister-top">
+        <span class="series-pill" id="resSeries">Aqua Collector · Daily 30s</span>
+        <span class="shell-pill" id="resShellPill">Holiday Snowglobe</span>
+      </div>
+      <div class="result-head">
+        <span class="result-brand" id="resBrand">AQUA SPEEDRUN CARD</span>
+        <span class="result-sub" id="resSub">90s Retro Handheld · Hydro Physics</span>
+      </div>
+      <div class="result-divider"></div>
+      <div class="result-hero-row">
+        <div class="result-score-box">
+          <span class="result-score-label" id="resMainLabel">CLEAR TIME</span>
+          <strong class="result-score-val" id="resMainVal">13.64s</strong>
+          <span class="beat-line" id="resBeatLine"></span>
+        </div>
+        <div class="result-stamp" id="resStamp">90s RING LEGEND</div>
+      </div>
+      <div id="resPbBadge" class="res-pb-badge hidden"></div>
+      <div id="resCoinsBanner" class="res-coins-banner hidden"></div>
+      <div class="ring-tally-bar" id="resRingTally" aria-label="Ring Tally"></div>
+      <div class="result-stats" id="resStats"></div>
+      <p class="result-verdict" id="resVerdict"></p>
+      <p class="result-dare" id="resDare"></p>
+      <textarea id="shareTextBox" class="share-text-box hidden" readonly="readonly" rows="2"></textarea>
+      <div class="result-extra-row">
+        <button type="button" class="share-copy-btn" id="copyResultBtn">Share Speedrun Card</button>
+        <button type="button" class="xhs-action-btn rank-btn hidden" id="rankOpenBtn">Rank</button>
+        <button type="button" class="xhs-action-btn hidden" id="rewardBtn">Tip</button>
+      </div>
+      <div class="result-actions">
+        <button type="button" class="ghost-btn" id="switchShellBtn">Shell</button>
+        <button type="button" class="ghost-btn gold-outline" id="resVaultBtn">Vault<span id="dotResVault" class="tab-dot hidden"></span></button>
+        <button type="button" class="primary-btn" id="replayBtn">Play Again</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="rankModal" class="rank-modal hidden" aria-live="polite">
+    <div class="rank-card">
+      <div class="rank-head">
+        <span id="rankTitle" class="rank-title">Weekly Aqua Speedrun</span>
+        <button id="rankCloseBtn" class="rank-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="rankMine" class="rank-mine">Your Rank: Loading...</div>
+      <div id="rankList" class="rank-list"></div>
+    </div>
+  </div>
+
+  <script src="./xhs-bridge.js"></script>
+  <script src="./locale.js"></script>
+  <script src="./campaign-data.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="./engine.js"></script>
+  <script src="../../hub-bar.js"></script>
+</body>
+</html>

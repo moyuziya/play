@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <link rel="icon" href="./sprite-sword.webp" />
+  <title>BLADEFALL: 5 REALMS · Ink-Wash Sword Survivor</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <canvas id="arena-canvas"></canvas>
+
+    <!-- Compact Top HUD -->
+    <header class="hud-top">
+      <div class="hud-left">
+        <div class="hp-bar-wrap">
+          <div class="hp-fill" id="hud-hp-fill"></div>
+          <span class="hp-text" id="hud-hp-text">100 / 100</span>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-fill" id="hud-xp-fill"></div>
+          <span class="xp-lv" id="hud-lv">Qi Lv.1</span>
+        </div>
+        <div class="fever-bar-wrap">
+          <div class="fever-fill" id="hud-fever-fill"></div>
+          <span class="fever-text" id="hud-fever-text">Fury 0%</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="wave-badge" id="hud-wave">Jade Altar · 00:00</div>
+        <div class="kill-text" id="hud-kills">Slain 0</div>
+        <div class="combo-pill is-hidden" id="hud-combo">COMBO x0</div>
+        <div class="altar-pill is-hidden" id="hud-altar">Trial: 5 left</div>
+      </div>
+      <div class="hud-right">
+        <button class="icon-btn" id="btn-pause" type="button" aria-label="Pause">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-mute" type="button" aria-label="Mute">
+          <svg id="icon-snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <svg id="icon-snd-off" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dynamic Realm Boss HP & Poise Strip -->
+    <div class="boss-bar is-hidden" id="boss-bar">
+      <img class="boss-avatar" id="boss-avatar" src="./boss-1-wolf.webp" alt="" />
+      <div class="boss-info">
+        <div class="boss-name-row">
+          <div class="boss-name" id="boss-name">Blackwind Wolf Sovereign</div>
+          <span class="boss-poise-tag" id="boss-poise-tag">POISE</span>
+        </div>
+        <div class="boss-track"><div class="boss-fill" id="boss-fill"></div></div>
+        <div class="boss-poise-track">
+          <div class="boss-poise-fill" id="boss-poise-fill"></div>
+          <span class="boss-poise-text" id="boss-poise-text">POISE 100%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Relic Strip -->
+    <div class="relic-strip" id="relic-strip"></div>
+
+    <!-- Dedicated Myriad Blades Ultimate Trigger (decoupled from Dash-Parry!) -->
+    <button class="fever-btn is-hidden" id="btn-fever" type="button" aria-label="Unleash Myriad Blades">
+      <span class="fever-btn-label" id="fever-btn-label">UNLEASH</span>
+      <span class="fever-btn-sub" id="fever-btn-sub">BLADES</span>
+    </button>
+
+    <!-- Dash-Parry Thumb Trigger -->
+    <button class="dash-btn" id="btn-dash" type="button" aria-label="Dash Parry">
+      <span class="dash-label" id="dash-label">DASH</span>
+      <span class="dash-cd" id="dash-cd">READY</span>
+    </button>
+
+    <!-- Transient Banner Toast -->
+    <div class="banner-toast is-hidden" id="banner-toast"></div>
+
+    <!-- Start / 25-Stage Realm Hub -->
+    <div class="modal-mask" id="modal-start">
+      <div class="scroll-card start-card">
+        <div class="hub-top-bar">
+          <div class="card-badge" id="ui-series">YU MO · BLADEFALL</div>
+          <div class="currency-group">
+            <span class="stone-pill" id="ui-stones">Jade 60</span>
+            <span class="ore-pill" id="ui-ore">Ore 50</span>
+          </div>
+        </div>
+
+        <div class="hub-title-row">
+          <div>
+            <h1 class="start-title" id="ui-title">BLADEFALL: 5 REALMS</h1>
+            <p class="start-sub" id="ui-sub">One casket holds ten thousand blades. Five realms guard immortality.</p>
+          </div>
+          <div class="cult-rank-pill" id="ui-cult-rank">Rank: Qi Disciple · 0/25★</div>
+        </div>
+
+        <div class="hub-tabs" id="hub-tabs">
+          <button class="hub-tab is-active" id="tab-realm" data-tab="realm" type="button">5 Realms</button>
+          <button class="hub-tab" id="tab-gear" data-tab="gear" type="button">Soul Forge<span class="tab-dot is-hidden" id="dot-gear"></span></button>
+          <button class="hub-tab" id="tab-meta" data-tab="meta" type="button">Meridians<span class="tab-dot is-hidden" id="dot-meta"></span></button>
+          <button class="hub-tab" id="tab-codex" data-tab="codex" type="button">Codex<span class="tab-dot is-hidden" id="dot-codex"></span></button>
+        </div>
+
+        <div class="hub-pane" id="pane-realm">
+          <div class="realm-strip" id="realm-strip"></div>
+          <div class="tier-strip" id="tier-strip"></div>
+          <div class="realm-preview" id="realm-preview">
+            <img class="realm-boss-thumb" id="realm-boss-thumb" src="./boss-1-wolf.webp" alt="" />
+            <div class="realm-preview-info">
+              <div class="realm-preview-title" id="realm-preview-title">I · Jade Cloud Altar</div>
+              <div class="realm-preview-boss" id="realm-preview-boss">Blackwind Wolf Sovereign</div>
+              <div class="realm-preview-hint" id="realm-preview-hint">Clear to unlock Realm II</div>
+            </div>
+          </div>
+
+          <div class="daily-card" id="daily-card">
+            <div class="daily-card-top">
+              <span class="daily-tag" id="daily-tag">Daily Trial</span>
+              <span class="daily-streak" id="daily-streak">0d Streak</span>
+              <span class="daily-reward" id="daily-reward">+180 Jade +120 Ore</span>
+            </div>
+            <div class="daily-mod" id="daily-mod">Chorus of Blades</div>
+          </div>
+
+          <div class="champ-strip is-hidden" id="champ-strip">
+            <span class="champ-badge" id="champ-badge">#1 LORD</span>
+            <span class="champ-text" id="champ-text"></span>
+          </div>
+          <div class="supporter-pill is-hidden" id="supporter-pill">YU MO Supporter Spirit Blade Active</div>
+
+          <div class="sect-strip-head" id="sect-strip-head">Cultivation Sects (3/5 unlocked, swipe)</div>
+          <div class="sect-row" id="sect-row"></div>
+        </div>
+
+        <div class="hub-pane is-hidden" id="pane-gear">
+          <div class="forge-bar">
+            <button class="btn-forge" id="btn-forge-1" type="button">Forge Gear (50 Ore)</button>
+            <button class="btn-forge-multi" id="btn-forge-5" type="button">5x Forge (220 Ore)</button>
+          </div>
+          <div class="forge-toast is-hidden" id="forge-toast"></div>
+          <div class="gear-grid" id="gear-grid"></div>
+        </div>
+
+        <div class="hub-pane is-hidden" id="pane-meta">
+          <div class="meta-box">
+            <div class="meta-head">
+              <span id="ui-meta-title">Permanent Meridian Tree</span>
+            </div>
+            <div class="meta-btns" id="meta-btns"></div>
+          </div>
+        </div>
+
+        <div class="hub-pane is-hidden" id="pane-codex">
+          <div class="codex-subtabs">
+            <button class="codex-subtab is-active" id="subtab-goal" data-sub="goal" type="button">18 Bounties</button>
+            <button class="codex-subtab" id="subtab-evo" data-sub="evo" type="button">5 APEX Arts</button>
+          </div>
+          <div class="codex-box" id="codex-pane-goal">
+            <div class="codex-sec-title" id="codex-goal-head">Immortal Bounties (18 Feats · Tap for Jade + Ore)</div>
+            <div class="codex-goal-list" id="codex-goal-list"></div>
+          </div>
+          <div class="codex-box is-hidden" id="codex-pane-evo">
+            <div class="codex-sec-title" id="codex-evo-head">5 APEX Synthesis Recipes (Pair both at Lv.2)</div>
+            <div class="evo-recipe-list" id="evo-recipe-list"></div>
+          </div>
+        </div>
+
+        <div class="start-actions">
+          <button class="btn-jade" id="btn-start-realm" type="button">Enter · Jade Altar (Asc I)</button>
+          <button class="btn-outline" id="btn-start-daily" type="button">Daily Trial</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Choice Relic Upgrade Modal -->
+    <div class="modal-mask is-hidden" id="modal-levelup">
+      <div class="scroll-card levelup-card">
+        <div class="card-badge gold" id="lu-badge">REALM BREAKTHROUGH · PICK 1 OF 3</div>
+        <div class="lu-sub" id="lu-sub">Pair Lv.2 relics to awaken one of 5 APEX Evolutions!</div>
+        <div class="lu-list" id="lu-list"></div>
+        <div class="lu-footer">
+          <button class="btn-reroll" id="btn-reroll" type="button">Reroll Fate (2 left)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Golden Sword Casket Triple Blessing Modal -->
+    <div class="modal-mask is-hidden" id="modal-chest">
+      <div class="scroll-card chest-card">
+        <div class="card-badge gold" id="chest-badge">CELESTIAL CASKET · TRIPLE BLESSING</div>
+        <div class="lu-sub" id="chest-sub">The guardian falls. All three ancient blessings bow to your command!</div>
+        <div class="chest-list" id="chest-list"></div>
+        <button class="btn-jade chest-claim" id="btn-chest-claim" type="button">Claim All Into Casket</button>
+      </div>
+    </div>
+
+    <!-- Settlement Dossier Modal -->
+    <div class="modal-mask is-hidden" id="modal-result">
+      <div class="scroll-card result-card">
+        <div class="res-top">
+          <div>
+            <div class="card-badge" id="res-series">YU MO · BLADEFALL</div>
+            <div class="res-title" id="res-title">REALM CLEARED · BOSS SLAIN</div>
+          </div>
+          <div class="res-stamp" id="res-stamp">ASCENDED</div>
+        </div>
+        <div class="res-unlock-banner is-hidden" id="res-unlock-banner"></div>
+        <div class="res-score-row">
+          <div>
+            <div class="res-score-k" id="res-score-k">Cultivation Score</div>
+            <div class="res-score-v" id="res-score-v">12,480</div>
+          </div>
+          <div class="res-beat" id="res-beat">Outranked ~95% of cultivators</div>
+        </div>
+        <div class="res-stats" id="res-stats"></div>
+        <div class="dps-box is-hidden" id="res-dps"></div>
+        <div class="res-build" id="res-build"></div>
+        <div class="res-hook" id="res-hook"></div>
+        <div class="res-dare" id="res-dare"></div>
+        <textarea class="share-box is-hidden" id="share-box" readonly rows="2"></textarea>
+        <div class="res-social">
+          <button class="btn-share" id="btn-share" type="button">Share Battle Report</button>
+          <button class="btn-rank is-hidden" id="btn-rank" type="button">Ranks</button>
+          <button class="btn-reward is-hidden" id="btn-reward" type="button">Tip Creator</button>
+        </div>
+        <div class="res-actions">
+          <button class="btn-jade" id="btn-replay" type="button">Next Realm →</button>
+          <button class="btn-outline" id="btn-home" type="button">Forge / Meridians / Codex</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- XHS Weekly Leaderboard Modal -->
+    <div class="modal-mask is-hidden" id="modal-rank">
+      <div class="scroll-card rank-card">
+        <div class="res-top">
+          <div class="res-title" id="rank-title">Bladefall · Weekly Ascension Board</div>
+          <button class="btn-mini" id="btn-rank-close" type="button">Close</button>
+        </div>
+        <div class="rank-mine" id="rank-mine">My Rank: Loading...</div>
+        <div class="rank-list" id="rank-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./xhs-bridge.js"></script>
+  <script src="./locale.js"></script>
+  <script src="./data-content.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="./engine.js"></script>
+  <script src="../../hub-bar.js"></script>
+</body>
+</html>

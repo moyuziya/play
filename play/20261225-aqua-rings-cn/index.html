@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <link rel="icon" href="./tank-xmas.webp" />
+  <title>童年水机套圈 · 深海典藏 30关90★ · 双人互坑</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="theme-snowglobe">
+  <div id="app" class="app">
+    <header class="hud-top solo-only">
+      <div class="brand-group">
+        <div id="rankKicker" class="rank-kicker">浅水萌新 · 0/90★ · 珍珠 60</div>
+        <div class="title-line">
+          <span class="game-title" id="gameTitle">童年水机套圈</span>
+          <span class="ring-pill" id="ringPill">0 / 8</span>
+          <span class="endless-hearts hidden" id="endlessHearts">♥♥♥</span>
+        </div>
+      </div>
+      <div class="top-right">
+        <button type="button" class="pill-btn gold-pill" id="vaultBtn">典藏<span id="dotVault" class="tab-dot hidden"></span></button>
+        <button type="button" class="pill-btn" id="jetBtn">水柱</button>
+        <button type="button" class="icon-btn" id="muteBtn" aria-label="声音开关">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <svg id="iconSoundOff" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="dailyHookStrip" class="daily-hook-strip solo-only">今日30s未破 (+90起) · 连签 0天 · 3天+180 / 7天+420</div>
+
+    <!-- 2P Face-to-Face P2 Deck FIRST (outermost below notch, zero accidental exit overlap!) -->
+    <section id="pvpP2Deck" class="pump-deck pvp-p2-deck hidden">
+      <button type="button" class="pump-btn pump-p2-left" id="p2LeftBtn">
+        <span class="pump-dot"></span>
+        <span id="p2LeftLbl">红左喷</span>
+      </button>
+      <button type="button" class="pump-btn sabotage-btn p2-sab" id="p2SabBtn" disabled>
+        <span id="p2SabLbl">充能 0%</span>
+      </button>
+      <button type="button" class="pump-btn pump-p2-right" id="p2RightBtn">
+        <span class="pump-dot"></span>
+        <span id="p2RightLbl">红右喷</span>
+      </button>
+    </section>
+
+    <div id="pvpTopBar" class="pvp-top-bar hidden">
+      <span id="pvpP2Score" class="pvp-score p2">红方 0</span>
+      <span id="pvpTimer" class="pvp-timer">45.0s</span>
+      <span id="pvpP1Score" class="pvp-score p1">蓝方 0</span>
+      <button type="button" class="pvp-exit-btn" id="pvpExitBtn">退出</button>
+    </div>
+
+    <main class="tank-shell" id="tankShell">
+      <div class="tank-header solo-only">
+        <span class="shell-name" id="shellName">今日·雪球</span>
+        <div class="tank-chips">
+          <span class="timer-badge" id="timerBadge">30.00s</span>
+          <button type="button" class="meta-btn daily-on" id="modeDailyBtn">今日</button>
+          <button type="button" class="meta-btn endless-btn" id="modeEndlessBtn">无尽</button>
+          <button type="button" class="meta-btn boss-btn" id="modeBossBtn">榜一</button>
+        </div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="gameCanvas"></canvas>
+        <div id="bossBanner" class="boss-banner hidden">
+          <div class="boss-banner-row">
+            <span id="bossNameTag">榜一 深海圈皇 · 进度 0/9</span>
+            <span id="bossTargetTag">限时 22.0s</span>
+          </div>
+          <div class="boss-race-track"><div id="bossRaceFill" class="boss-race-fill"></div></div>
+        </div>
+        <div class="combo-toast hidden" id="comboToast">进针！</div>
+        <div class="hazard-badge hidden" id="hazardBadge">洋流暗涌</div>
+        <div class="tap-coach" id="tapCoach">轻点微调 · 连按大浪 · 30秒套完 8 圈！</div>
+        <div class="ui-toast" id="uiToast"></div>
+      </div>
+    </main>
+
+    <section class="pump-deck" id="pumpDeck">
+      <button type="button" class="pump-btn pump-left" id="pumpLeftBtn">
+        <span class="pump-dot"></span>
+        <span id="pumpLeftLabel">左喷水柱</span>
+      </button>
+      <button type="button" class="pump-btn sabotage-btn p1-sab hidden" id="p1SabBtn" disabled>
+        <span id="p1SabLbl">充能 0%</span>
+      </button>
+      <button type="button" class="pump-btn pump-right" id="pumpRightBtn">
+        <span class="pump-dot"></span>
+        <span id="pumpRightLabel">右喷水柱</span>
+      </button>
+    </section>
+
+    <footer class="control-dock solo-only">
+      <button type="button" class="dock-btn" id="shellCycleBtn">换壳：雪球</button>
+      <div class="live-ring-bar" id="liveRingBar" aria-label="实时进针进度"></div>
+      <button type="button" class="dock-btn pvp-dock-btn" id="modePvpBtn">双人PK</button>
+      <button type="button" class="cashout-dock-btn hidden" id="cashOutBtn">结算</button>
+      <button type="button" class="dock-btn icon-only" id="quickResetBtn" aria-label="重开本局">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      </button>
+    </footer>
+  </div>
+
+  <!-- 3-Tab Deep-Sea Collector Vault Modal -->
+  <div id="vaultModal" class="vault-modal hidden" role="dialog" aria-modal="true">
+    <div class="vault-card">
+      <div class="vault-head">
+        <div class="vault-head-info">
+          <div id="vaultTitle" class="vault-title">深海典藏馆 · 30关90★</div>
+          <div id="vaultSub" class="vault-sub">浅水萌新 · 0/90★ · 珍珠 60</div>
+        </div>
+        <button id="vaultCloseBtn" class="pill-btn" type="button">关闭</button>
+      </div>
+      <div class="vault-tabs">
+        <button id="tabVaultStages" class="vault-tab is-active" type="button">30关海渊</button>
+        <button id="tabVaultGear" class="vault-tab" type="button">典藏升级</button>
+        <button id="tabVaultBounties" class="vault-tab" type="button">20项悬赏<span id="dotTabBounties" class="tab-dot hidden"></span></button>
+      </div>
+      <div id="vaultSubRow" class="vault-sub-row hidden"></div>
+      <div id="vaultList" class="vault-list"></div>
+    </div>
+  </div>
+
+  <!-- Full-Viewport 90s Retro Handheld Speedrun & 2P Verdict Card -->
+  <section class="result-overlay hidden" id="resultOverlay" aria-live="polite">
+    <div class="result-card">
+      <div class="result-blister-top">
+        <span class="series-pill" id="resSeries">深海典藏 · 今日30s</span>
+        <span class="shell-pill" id="resShellPill">2027 圣诞雪球</span>
+      </div>
+      <div class="result-head">
+        <span class="result-brand" id="resBrand">童年水机速通质检卡</span>
+        <span class="result-sub" id="resSub">90s 复古掌机 · 真实水流手感实测</span>
+      </div>
+      <div class="result-divider"></div>
+      <div class="result-hero-row">
+        <div class="result-score-box">
+          <span class="result-score-label" id="resMainLabel">清关用时</span>
+          <strong class="result-score-val" id="resMainVal">13.64s</strong>
+          <span class="beat-line" id="resBeatLine"></span>
+        </div>
+        <div class="result-stamp" id="resStamp">90后水机战神</div>
+      </div>
+      <div id="resPbBadge" class="res-pb-badge hidden"></div>
+      <div id="resCoinsBanner" class="res-coins-banner hidden"></div>
+      <div class="ring-tally-bar" id="resRingTally" aria-label="套圈结果明细"></div>
+      <div class="result-stats" id="resStats"></div>
+      <p class="result-verdict" id="resVerdict"></p>
+      <p class="result-dare" id="resDare"></p>
+      <textarea id="shareTextBox" class="share-text-box hidden" readonly="readonly" rows="2"></textarea>
+      <div class="result-extra-row">
+        <button type="button" class="share-copy-btn" id="copyResultBtn">晒战绩去挑战</button>
+        <button type="button" class="xhs-action-btn rank-btn hidden" id="rankOpenBtn">全站榜</button>
+        <button type="button" class="xhs-action-btn hidden" id="rewardBtn">赞赏</button>
+      </div>
+      <div class="result-actions">
+        <button type="button" class="ghost-btn" id="switchShellBtn">换壳</button>
+        <button type="button" class="ghost-btn gold-outline" id="resVaultBtn">典藏<span id="dotResVault" class="tab-dot hidden"></span></button>
+        <button type="button" class="primary-btn" id="replayBtn">再来一局</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Optional Native Leaderboard Modal -->
+  <div id="rankModal" class="rank-modal hidden" aria-live="polite">
+    <div class="rank-card">
+      <div class="rank-head">
+        <span id="rankTitle" class="rank-title">本周水机速通榜</span>
+        <button id="rankCloseBtn" class="rank-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <div id="rankMine" class="rank-mine">我的名次：加载中...</div>
+      <div id="rankList" class="rank-list"></div>
+    </div>
+  </div>
+
+  <script src="./xhs-bridge.js"></script>
+  <script src="./locale.js"></script>
+  <script src="./campaign-data.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="./engine.js"></script>
+  <script src="../../hub-bar.js"></script>
+</body>
+</html>

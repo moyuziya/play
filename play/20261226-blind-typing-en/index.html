@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <link rel="icon" href="./hero-kbd.webp" />
+  <title>Blind Keycaps: Custom Lab · 11 Chapters, 2P Duel &amp; 36 Switch Combos</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="theme-ivory lang-en">
+  <div class="app-shell" id="app-shell">
+    <div class="main-col" id="main-col">
+    <header class="hero-stage" id="hero-stage">
+      <img class="hero-stage-img" src="./hero-kbd.webp" alt="Custom Blank Mechanical Keyboard" />
+      <div class="brand-titles">
+        <div class="brand-kicker" id="ui-rank-kicker">Blank Rookie · 0/66★ · Caps 60</div>
+        <div class="brand-name" id="ui-app-title">Blind Keycaps</div>
+        <div class="brand-sub" id="ui-app-sub">Custom Blank Keycap Atelier</div>
+      </div>
+      <div class="hero-right">
+        <button class="daily-pill is-active" id="btn-daily" type="button">Daily 5</button>
+        <button class="icon-btn" id="btn-mute" type="button" aria-label="Toggle Mute">
+          <svg id="icon-sound-on" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="icon-sound-off" class="icon-svg is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="daily-hook-strip" id="ui-daily-hook">Daily 5 Open (90+ Caps) · 0d Streak · 3d +180 / 7d +420</div>
+
+    <div class="metrics-bar">
+      <div class="metric-group">
+        <span><span id="lbl-score">Score</span> <strong class="metric-val" id="ui-score">0</strong></span>
+        <span><span id="lbl-round">Word</span> <strong class="metric-val" id="ui-round">1/5</strong></span>
+        <span class="metric-hearts is-hidden" id="ui-hearts">♥♥♥</span>
+        <span class="metric-combo is-hidden" id="ui-combo">x2</span>
+      </div>
+      <div class="metric-actions">
+        <button class="pill-btn only-landscape" id="btn-land-duel" type="button">2P Duel</button>
+        <button class="pill-btn only-landscape" id="btn-land-mute" type="button" aria-label="Toggle Mute">Mute</button>
+        <button class="pill-btn is-gold" id="btn-lab" type="button">Lab<span class="tab-dot is-hidden" id="dot-lab"></span></button>
+        <button class="pill-btn" id="btn-sound" type="button">Sw 01</button>
+        <button class="pill-btn" id="btn-mode-top" type="button">QWERTY ⇄</button>
+      </div>
+    </div>
+
+    <div class="pack-strip" id="pack-strip"></div>
+
+    <section class="prompt-card" id="prompt-card">
+      <div class="boss-strip is-hidden" id="ui-boss-bar">
+        <div class="boss-fill" id="ui-boss-fill"></div>
+        <span class="boss-text" id="ui-boss-text"></span>
+      </div>
+      <div class="mod-pill is-hidden" id="ui-mod-badge"></div>
+      <div class="relay-pill is-hidden" id="ui-relay-tag"></div>
+      <div class="word-head">
+        <div class="prompt-word" id="ui-word">OVERTIME</div>
+        <span class="word-delta is-hidden" id="ui-delta">Flawless +20</span>
+      </div>
+      <div class="wave-box is-hidden" id="ui-wave-box" aria-hidden="true">
+        <span class="wave-bar wb-1"></span>
+        <span class="wave-bar wb-2"></span>
+        <span class="wave-bar wb-3"></span>
+        <span class="wave-bar wb-4"></span>
+        <span class="wave-bar wb-5"></span>
+      </div>
+      <div class="slots-area" id="ui-slots"></div>
+      <div class="prompt-meta" id="ui-meta">QWERTY (no spaces) · 0/8</div>
+      <div class="gear-spec-pill" id="ui-gear-pill">Ivory Brass · 01 Creamy Thock · FR4 Balanced</div>
+      <div class="prompt-roast is-hidden" id="ui-roast"></div>
+    </section>
+
+    <section class="keyboard-tray" id="keyboard-tray">
+      <div class="chassis-brass-strip" aria-hidden="true"></div>
+      <i class="chassis-screw sc-tl" aria-hidden="true"></i>
+      <i class="chassis-screw sc-tr" aria-hidden="true"></i>
+      <i class="chassis-screw sc-bl" aria-hidden="true"></i>
+      <i class="chassis-screw sc-br" aria-hidden="true"></i>
+      <div class="kbd-plate">
+        <div class="kbd-rows" id="kbd-rows"></div>
+      </div>
+      <div class="legend-strip">
+        <div class="legend-items">
+          <span class="legend-item"><i class="dot dot-hit"></i><span id="lg-hit">Exact</span></span>
+          <span class="legend-item"><i class="dot dot-near"></i><span id="lg-near">1 Key Off</span></span>
+          <span class="legend-item"><i class="dot dot-far"></i><span id="lg-far">Way Off</span></span>
+          <span class="legend-item"><i class="dot dot-miss"></i><span id="lg-miss">Missed</span></span>
+          <span class="legend-item" id="lg-homing">F/J Bars</span>
+        </div>
+        <button class="nine-bksp-btn is-hidden" id="btn-nine-bksp" type="button">⌫ Del</button>
+      </div>
+    </section>
+
+    <div class="controls-row">
+      <button class="ctrl-btn" id="btn-left-action" type="button">Retry Word</button>
+      <button class="ctrl-btn" id="btn-right-action" type="button">2P Blind Duel →</button>
+    </div>
+
+    <div class="theme-row" id="theme-row"></div>
+    </div>
+
+    <aside class="desktop-studio-panel" id="desktop-studio-panel" aria-label="Custom Keycap Studio">
+      <div class="desk-panel-head">
+        <div class="desk-panel-title" id="desk-panel-title">Custom Keycap Studio</div>
+        <div class="desk-panel-sub" id="desk-panel-sub">Live Acoustic Rig · Lifetime 26-Key Heatmap</div>
+      </div>
+      <div class="desk-rig-card" id="desk-rig-card"></div>
+      <div class="desk-hm-wrap" id="desk-hm-wrap"></div>
+      <div class="desk-quick-wrap" id="desk-quick-wrap"></div>
+    </aside>
+  </div>
+
+  <!-- Face-to-Face 2P Split-Screen 9-Key Battle Arena -->
+  <div class="duel-arena is-hidden" id="duel-arena">
+    <section class="duel-half is-p2" id="duel-half-p2">
+      <div class="duel-hud">
+        <div class="duel-player-tag is-p2-tag">
+          <span id="d2-lbl">P2</span>
+          <strong class="duel-score-num" id="d2-score">0</strong>
+        </div>
+        <div class="duel-word-inline" id="d2-word">DELULU MODE</div>
+        <button class="duel-bksp-btn" id="d2-bksp" type="button">⌫</button>
+      </div>
+      <div class="duel-slots-row" id="d2-slots"></div>
+      <div class="duel-status" id="d2-status"></div>
+      <div class="duel-pad" id="d2-pad"></div>
+    </section>
+
+    <div class="duel-center-bar">
+      <div class="duel-center-left">
+        <button class="duel-bar-btn" id="btn-duel-exit" type="button">Exit</button>
+        <button class="duel-bar-btn is-icon" id="btn-duel-mute" type="button" aria-label="Mute">SFX</button>
+      </div>
+      <div class="duel-center-meta">
+        <span class="duel-round-pill" id="duel-round-pill">Word 1/5</span>
+        <span class="duel-timer-pill is-hidden" id="duel-timer-pill">5s</span>
+      </div>
+      <button class="duel-bar-btn is-gold is-invisible" id="btn-duel-next" type="button">Next →</button>
+    </div>
+
+    <section class="duel-half is-p1" id="duel-half-p1">
+      <div class="duel-hud">
+        <div class="duel-player-tag is-p1-tag">
+          <span id="d1-lbl">P1</span>
+          <strong class="duel-score-num" id="d1-score">0</strong>
+        </div>
+        <div class="duel-word-inline" id="d1-word">DELULU MODE</div>
+        <button class="duel-bksp-btn" id="d1-bksp" type="button">⌫</button>
+      </div>
+      <div class="duel-slots-row" id="d1-slots"></div>
+      <div class="duel-status" id="d1-status"></div>
+      <div class="duel-pad" id="d1-pad"></div>
+    </section>
+  </div>
+
+  <!-- 2P Duel Mode Picker Modal -->
+  <div class="modal-mask is-hidden" id="modal-duel-pick" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="lab-head-info">
+          <div class="modal-title" id="duel-pick-title">2P Blind Typing Duel · Who Buys Boba</div>
+          <div class="modal-sub" id="duel-pick-sub">Same 5 trending prompts. Side-by-side disaster receipt!</div>
+        </div>
+        <button class="pill-btn" id="btn-duel-pick-close" type="button">Close</button>
+      </div>
+      <div class="duel-pick-list" id="duel-pick-list"></div>
+    </div>
+  </div>
+
+  <!-- 2P Relay Anti-Peek Handoff Modal -->
+  <div class="modal-mask is-hidden" id="modal-duel-handoff" role="dialog" aria-modal="true">
+    <div class="modal-card handoff-card">
+      <div class="rc-series" id="handoff-series">2P Pass-and-Play Relay</div>
+      <div class="modal-title" id="handoff-title">P1 Done · Pass Phone to P2</div>
+      <div class="modal-sub" id="handoff-sub">P1 scores &amp; typos are hidden. Hand over for the same 5 words!</div>
+      <button class="ctrl-btn is-primary" id="btn-handoff-go" type="button">I am P2, Start Typing →</button>
+    </div>
+  </div>
+
+  <!-- 2P VS Duel Receipt Modal -->
+  <div class="modal-mask is-hidden" id="modal-duel-report" role="dialog" aria-modal="true">
+    <div class="modal-card receipt-card duel-receipt-card">
+      <div class="rc-series" id="dr-series">YU MO · 2P Blind Duel Lab</div>
+      <div class="rc-top">
+        <div>
+          <div class="modal-title" id="dr-title">2P Blind Duel Receipt</div>
+          <div class="modal-sub" id="dr-sub">Same 5 Prompts Head-to-Head</div>
+        </div>
+        <div class="rc-stamp is-duel-stamp" id="dr-penalty">P2 BUYS BOBA</div>
+      </div>
+      <div class="dr-winner-banner" id="dr-winner">P1 WINS!</div>
+      <div class="rc-caps-banner is-hidden" id="dr-caps-banner"></div>
+      <div class="dr-cols">
+        <div class="dr-col is-p1-col" id="dr-p1-col">
+          <div class="dr-col-head" id="dr-p1-name">P1</div>
+          <div class="dr-col-acc" id="dr-p1-acc">92.4%</div>
+          <div class="dr-col-meta" id="dr-p1-meta">85 pts · 4.2 k/s</div>
+          <div class="dr-col-worst" id="dr-p1-worst"></div>
+        </div>
+        <div class="dr-col is-p2-col" id="dr-p2-col">
+          <div class="dr-col-head" id="dr-p2-name">P2</div>
+          <div class="dr-col-acc" id="dr-p2-acc">78.6%</div>
+          <div class="dr-col-meta" id="dr-p2-meta">60 pts · 3.8 k/s</div>
+          <div class="dr-col-worst" id="dr-p2-worst"></div>
+        </div>
+      </div>
+      <div class="rc-history" id="dr-history"></div>
+      <textarea class="share-box is-hidden" id="dr-share-box" readonly rows="2"></textarea>
+      <div class="rc-extra-actions">
+        <button id="btn-dr-share" type="button">Share 2P Duel Receipt</button>
+      </div>
+      <div class="rc-actions-row">
+        <button class="ctrl-btn" id="btn-dr-solo" type="button">Back to Solo</button>
+        <button class="ctrl-btn is-primary" id="btn-dr-rematch" type="button">Rematch 2P</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-mask is-hidden" id="modal-lab" role="dialog" aria-modal="true">
+    <div class="modal-card lab-card">
+      <div class="modal-head">
+        <div class="lab-head-info">
+          <div class="modal-title" id="lab-title">Custom Keycap Lab · 11 Chapters</div>
+          <div class="modal-sub" id="lab-sub">Blank Rookie · 0/66★ · Caps 60</div>
+        </div>
+        <button class="pill-btn" id="btn-lab-close" type="button">Close</button>
+      </div>
+      <div class="lab-tabs">
+        <button class="lab-tab is-active" id="tab-lab-chapters" type="button">11 Chapters</button>
+        <button class="lab-tab" id="tab-lab-gear" type="button">Caps &amp; Switches</button>
+        <button class="lab-tab" id="tab-lab-bounties" type="button">20 Bounties<span class="tab-dot is-hidden" id="dot-tab-bounties"></span></button>
+      </div>
+      <div class="lab-toast is-hidden" id="lab-toast"></div>
+      <div class="lab-mode-row" id="lab-mode-row"></div>
+      <div class="lab-list" id="lab-list"></div>
+    </div>
+  </div>
+
+  <div class="modal-mask is-hidden" id="modal-report" role="dialog" aria-modal="true">
+    <div class="modal-card receipt-card">
+      <div class="rc-series" id="rc-series">YU MO · Custom Keycap Lab</div>
+      <div class="rc-top">
+        <div>
+          <div class="modal-title" id="rc-title">Blind Typing Lab Receipt</div>
+          <div class="modal-sub" id="rc-sub">YU MO Keycap Lab · Geometric Drift Scan</div>
+        </div>
+        <div class="rc-stamp" id="rc-stamp">KEYCAP GOD</div>
+      </div>
+      <div class="rc-hero">
+        <div class="rc-acc" id="rc-acc">96.4%</div>
+        <div class="rc-rank" id="rc-rank">S+</div>
+      </div>
+      <div class="rc-pb-badge is-hidden" id="rc-pb"></div>
+      <div class="rc-boss-badge is-hidden" id="rc-boss-badge"></div>
+      <div class="rc-caps-banner is-hidden" id="rc-caps-banner"></div>
+      <div class="rc-stats">
+        <div class="rc-stat"><div class="rc-stat-k" id="rc-k-score">Score</div><div class="rc-stat-v" id="rc-v-score">88</div></div>
+        <div class="rc-stat"><div class="rc-stat-k" id="rc-k-speed">Keys / Sec</div><div class="rc-stat-v" id="rc-v-speed">4.6</div></div>
+        <div class="rc-stat"><div class="rc-stat-k" id="rc-k-perf">Flawless</div><div class="rc-stat-v" id="rc-v-perf">4/5</div></div>
+      </div>
+      <div class="rc-drift" id="rc-drift"></div>
+      <div class="rc-worst-card is-hidden" id="rc-worst-card"></div>
+      <div class="rc-history" id="rc-history"></div>
+      <textarea class="share-box is-hidden" id="share-box" readonly rows="2"></textarea>
+      <div class="rc-extra-actions">
+        <button id="btn-rc-share" type="button">Share Disaster Receipt</button>
+        <button id="btn-rc-rank" class="is-hidden" type="button">Ranks</button>
+        <button id="btn-rc-reward" class="is-hidden" type="button">Tip</button>
+      </div>
+      <div class="rc-actions-row">
+        <button class="ctrl-btn" id="btn-rc-flip" type="button">Try T9</button>
+        <button class="ctrl-btn is-gold-outline" id="btn-rc-lab" type="button">Lab<span class="tab-dot is-hidden" id="dot-rc-lab"></span></button>
+        <button class="ctrl-btn is-primary" id="btn-rc-replay" type="button">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-mask is-hidden" id="modal-rank" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="rank-title">Blind Keycaps · Weekly Board</div>
+        <button class="pill-btn" id="btn-rank-close" type="button">Close</button>
+      </div>
+      <div class="rank-mine" id="rank-mine">My Rank: Loading...</div>
+      <div class="rank-list" id="rank-list"></div>
+    </div>
+  </div>
+
+  <canvas class="poster-canvas" id="rc-poster-canvas" width="750" height="960" aria-hidden="true"></canvas>
+  <div class="toast-banner" id="ui-toast"></div>
+
+  <script src="./xhs-bridge.js"></script>
+  <script src="./locale.js"></script>
+  <script src="./campaign-data.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="./engine.js"></script>
+  <script src="../../hub-bar.js"></script>
+</body>
+</html>
