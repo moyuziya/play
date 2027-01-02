@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#2a170f">
+  <title>这根肠不对劲：零工差大厨</title>
+  <link rel="stylesheet" href="./styles.css">
+  <meta name="description" content="煎嫩挂信封、煎脆穿红砖缝！72关软体物理、无尽肉鸽词缀、互选食材双人与每日总分展卡。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="这根肠不对劲：零工差大厨">
+  <meta property="og:description" content="煎嫩挂信封、煎脆穿红砖缝！72关软体物理、无尽肉鸽词缀、互选食材双人与每日总分展卡。">
+  <meta property="og:url" content="https://moyuziya.github.io/play/play/20261227-zero-gap-sausage-cn/index.html">
+  <meta property="og:image" content="https://moyuziya.github.io/play/assets/zero-gap-sausage-cover.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="这根肠不对劲：零工差大厨">
+  <meta name="twitter:description" content="煎嫩挂信封、煎脆穿红砖缝！72关软体物理、无尽肉鸽词缀、互选食材双人与每日总分展卡。">
+  <meta name="twitter:image" content="https://moyuziya.github.io/play/assets/zero-gap-sausage-cover.webp">
+  <link rel="canonical" href="https://moyuziya.github.io/play/play/20261227-zero-gap-sausage-cn/index.html">
+</head>
+<body class="zg-body" data-mode="campaign">
+  <div id="app" class="app">
+    <div id="stageWrap" class="stage-wrap">
+      <canvas id="stage" class="stage-canvas"></canvas>
+      <div id="holdRing" class="hold-ring hidden" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64" fill="none">
+          <circle cx="32" cy="32" r="26" stroke="rgba(255,246,230,0.28)" stroke-width="5"/>
+          <circle id="holdRingArc" cx="32" cy="32" r="26" stroke="#FFCC5C" stroke-width="5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" transform="rotate(-90 32 32)"/>
+        </svg>
+      </div>
+      <div id="cue" class="cue"><span id="cueMain" class="cue-main"></span><span id="cueSub" class="cue-sub"></span></div>
+      <div id="brandMark" class="brand-mark hidden" aria-hidden="true">这根肠不对劲 · 零工差大厨</div>
+      <div id="settleChip" class="settle-chip hidden"><span id="settleText"></span><i class="settle-track"><b id="settleBar"></b></i></div>
+      <div id="emoteFloat" class="emote-float hidden"></div>
+    </div>
+
+    <header id="hudTop" class="hud-top">
+      <button id="btnHub" class="ibtn" type="button"></button>
+      <div class="hud-title">
+        <div id="hudLevel" class="hud-level"></div>
+        <div id="hudGoals" class="hud-goals"></div>
+      </div>
+      <button id="btnHint" class="ibtn" type="button"></button>
+      <button id="btnReset" class="ibtn" type="button"></button>
+      <button id="btnMute" class="ibtn" type="button"></button>
+    </header>
+
+    <div id="hudSub" class="hud-sub">
+      <div id="heatPill" class="heat-pill heat-tender"><i id="heatFill" class="heat-fill"></i><span id="heatText" class="heat-text"></span></div>
+      <div id="hudAttempt" class="attempt-badge"></div>
+      <div id="flipChip" class="chip"></div>
+      <div id="modeChip" class="chip mode-chip hidden"></div>
+    </div>
+
+    <div id="rivalBar" class="rival-bar hidden">
+      <div class="rival-row me"><span id="rivalMeTxt"></span><i class="rival-track"><b id="rivalMe"></b></i></div>
+      <div class="rival-row them"><span id="rivalThemTxt"></span><i class="rival-track"><b id="rivalThem"></b></i></div>
+    </div>
+    <div id="emoteBar" class="emote-bar hidden"></div>
+
+    <nav id="dock" class="dock">
+      <button class="dock-btn" type="button" data-mode="campaign"><b class="dock-ico"></b><span class="dock-lbl"></span></button>
+      <button class="dock-btn" type="button" data-mode="daily"><b class="dock-ico"></b><span class="dock-lbl"></span></button>
+      <button class="dock-btn" type="button" data-mode="endless"><b class="dock-ico"></b><span class="dock-lbl"></span></button>
+      <button class="dock-btn" type="button" data-mode="lab"><b class="dock-ico"></b><span class="dock-lbl"></span></button>
+      <button class="dock-btn" type="button" data-mode="duel"><b class="dock-ico"></b><span class="dock-lbl"></span></button>
+      <button class="dock-btn" type="button" data-mode="pantry"><b class="dock-ico"></b><span class="dock-lbl"></span></button>
+    </nav>
+
+    <aside id="wing" class="wing"></aside>
+
+    <section id="victorySheet" class="victory-sheet hidden"></section>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <button id="modalClose" class="ibtn" type="button"></button>
+        </div>
+        <div id="modalBody" class="modal-body"></div>
+        <div id="modalFoot" class="modal-foot hidden"></div>
+      </div>
+    </div>
+
+    <div id="toastHost" class="toast-host" aria-live="polite"></div>
+  </div>
+
+  <script src="./web-bridge.js"></script>
+  <script src="./online-arena.js"></script>
+  <script src="./levels-data.js"></script>
+  <script src="./physics.js"></script>
+  <script src="./renderer.js"></script>
+  <script src="./zg-mp3-flag.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+  <script src="../../hub-bar.js"></script>
+  <script async src="https://moyuziya.github.io/studio-portfolio/telemetry.js" data-site="yumo-playables"></script>
+</body>
+</html>

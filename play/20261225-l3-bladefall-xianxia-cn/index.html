@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <link rel="icon" href="./sprite-sword.webp" />
+  <title>剑匣渡劫 · 万界飞升</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="description" content="一匣藏万剑，五界问长生！支持全服共斗灭世魔尊与在线 1v1 渡劫竞速（每斩20妖互扔精英雷劫怪），瞬闪弹反碎妖罡、蓄势万剑归宗、锻仙品红武，五界25重天与百层魔塔等你登顶！">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="剑匣渡劫 · 万界飞升">
+  <meta property="og:description" content="一匣藏万剑，五界问长生！支持全服共斗灭世魔尊与在线 1v1 渡劫竞速（每斩20妖互扔精英雷劫怪），瞬闪弹反碎妖罡、蓄势万剑归宗、锻仙品红武，五界25重天与百层魔塔等你登顶！">
+  <meta property="og:url" content="https://moyuziya.github.io/play/play/20261225-l3-bladefall-xianxia-cn/index.html">
+  <meta property="og:image" content="https://moyuziya.github.io/play/assets/l3-bladefall-cover.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="剑匣渡劫 · 万界飞升">
+  <meta name="twitter:description" content="一匣藏万剑，五界问长生！支持全服共斗灭世魔尊与在线 1v1 渡劫竞速（每斩20妖互扔精英雷劫怪），瞬闪弹反碎妖罡、蓄势万剑归宗、锻仙品红武，五界25重天与百层魔塔等你登顶！">
+  <meta name="twitter:image" content="https://moyuziya.github.io/play/assets/l3-bladefall-cover.webp">
+  <link rel="canonical" href="https://moyuziya.github.io/play/play/20261225-l3-bladefall-xianxia-cn/index.html">
+</head>
+<body>
+  <div class="app-shell">
+    <canvas id="arena-canvas"></canvas>
+
+    <!-- Compact Top HUD (<=14% height, never blocks center combat) -->
+    <header class="hud-top">
+      <div class="hud-left">
+        <div class="hp-bar-wrap">
+          <div class="hp-fill" id="hud-hp-fill"></div>
+          <span class="hp-text" id="hud-hp-text">100 / 100</span>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-fill" id="hud-xp-fill"></div>
+          <span class="xp-lv" id="hud-lv">炼气 Lv.1</span>
+        </div>
+        <div class="fever-bar-wrap">
+          <div class="fever-fill" id="hud-fever-fill"></div>
+          <span class="fever-text" id="hud-fever-text">剑意 0%</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="wave-badge" id="hud-wave">青岚古坛 · 00:00</div>
+        <div class="kill-text" id="hud-kills">斩妖 0</div>
+        <div class="combo-pill is-hidden" id="hud-combo">连斩 x0</div>
+        <div class="altar-pill is-hidden" id="hud-altar">试炼余 5 妖</div>
+      </div>
+      <div class="hud-right">
+        <button class="icon-btn" id="btn-pause" type="button" aria-label="暂停">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          <span class="key-badge key-badge-top">Esc</span>
+        </button>
+        <button class="icon-btn" id="btn-mute" type="button" aria-label="静音">
+          <svg id="icon-snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <svg id="icon-snd-off" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dynamic Realm Boss HP & Poise Strip -->
+    <div class="boss-bar is-hidden" id="boss-bar">
+      <img class="boss-avatar" id="boss-avatar" src="./boss-1-wolf.webp" alt="" />
+      <div class="boss-info">
+        <div class="boss-name-row">
+          <div class="boss-name" id="boss-name">黑风狼王 · 噬月妖尊</div>
+          <span class="boss-poise-tag" id="boss-poise-tag">护体妖罡</span>
+        </div>
+        <div class="boss-track"><div class="boss-fill" id="boss-fill"></div></div>
+        <div class="boss-poise-track">
+          <div class="boss-poise-fill" id="boss-poise-fill"></div>
+          <span class="boss-poise-text" id="boss-poise-text">护体妖罡 100%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Relic Strip (bottom-left compact icons) -->
+    <div class="relic-strip" id="relic-strip"></div>
+
+    <!-- Dedicated Myriad Blades Ultimate Trigger (decoupled from Dash-Parry!) -->
+    <button class="fever-btn is-hidden" id="btn-fever" type="button" aria-label="万剑归宗">
+      <span class="fever-btn-label" id="fever-btn-label">开匣</span>
+      <span class="fever-btn-sub" id="fever-btn-sub">万剑</span>
+      <span class="key-badge">E</span>
+    </button>
+
+    <!-- Dash-Parry Thumb Trigger (bottom-right) -->
+    <button class="dash-btn" id="btn-dash" type="button" aria-label="御剑瞬闪">
+      <span class="dash-label" id="dash-label">瞬闪</span>
+      <span class="dash-cd" id="dash-cd">就绪</span>
+      <span class="key-badge">Space</span>
+    </button>
+
+    <!-- Compact 1v1 Seeded Race & World Raid Combat Strip (safe below .hud-top!) -->
+    <div class="race-hud is-hidden" id="race-hud">
+      <div class="race-hud-top">
+        <span class="race-me" id="race-me">我方 0</span>
+        <span class="race-timer" id="race-timer">03:00</span>
+        <span class="race-rival" id="race-rival">对手 0</span>
+      </div>
+      <div class="race-hud-bot">
+        <span class="race-wave-hint" id="race-wave-hint">每斩20妖向对手空投精英雷劫怪!</span>
+        <div class="race-emotes" id="race-emotes">
+          <button class="race-emote-btn" data-em="sword" type="button">剑来</button>
+          <button class="race-emote-btn" data-em="thunder" type="button">接雷</button>
+          <button class="race-emote-btn" data-em="bow" type="button">承让</button>
+          <button class="race-emote-btn" data-em="nice" type="button">好身法</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transient Banner Toast -->
+    <div class="banner-toast is-hidden" id="banner-toast"></div>
+
+    <!-- Start / 25-Stage Realm Hub, 6-Slot Soul Gear Forge, Meridians & Ascension Codex -->
+    <div class="modal-mask" id="modal-start">
+      <div class="scroll-card modal-card start-card">
+        <div class="hub-top-bar">
+          <div class="card-badge" id="ui-series">墨羽 · 剑匣渡劫</div>
+          <div class="hub-top-right">
+            <div class="currency-group">
+              <span class="stone-pill" id="ui-stones">灵石 60</span>
+              <span class="ore-pill" id="ui-ore">精铁 50</span>
+            </div>
+            <button class="icon-btn hub-mute-btn" id="btn-hub-mute" type="button" aria-label="静音">
+              <svg class="hub-snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <svg class="hub-snd-off is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hub-title-row">
+          <div>
+            <h1 class="start-title" id="ui-title">剑匣渡劫 · 万界飞升</h1>
+            <p class="start-sub" id="ui-sub">一匣藏万剑，五界问长生 · 锻仙品红武，共斗魔尊斩天龙</p>
+          </div>
+          <div class="cult-rank-pill" id="ui-cult-rank">道阶：炼气初期 · 0/25★</div>
+        </div>
+
+        <!-- Cold-Start FTUE Clean Blurb (only visible when #modal-start.ftue-lite) -->
+        <div class="ftue-hero-blurb" id="ftue-hero-blurb">
+          <p class="ftue-lead" id="ftue-lead">一指御剑斩妖潮，红圈瞬闪破妖罡，蓄势万剑归宗！</p>
+        </div>
+
+        <!-- Desktop Keyboard Hint Strip (only visible under body.is-desktop) -->
+        <div class="desktop-key-hint" id="desktop-key-hint">键鼠操作：WASD 移动 · Space 瞬闪 · E/Q 开匣 · Esc 暂停</div>
+
+        <!-- 4-Tab Masterpiece Navigation -->
+        <div class="hub-tabs" id="hub-tabs">
+          <button class="hub-tab is-active" id="tab-realm" data-tab="realm" type="button">五界渡劫</button>
+          <button class="hub-tab" id="tab-gear" data-tab="gear" type="button">本命法器<span class="tab-dot is-hidden" id="dot-gear"></span></button>
+          <button class="hub-tab" id="tab-meta" data-tab="meta" type="button">灵根修为<span class="tab-dot is-hidden" id="dot-meta"></span></button>
+          <button class="hub-tab" id="tab-codex" data-tab="codex" type="button">图鉴悬赏<span class="tab-dot is-hidden" id="dot-codex"></span></button>
+        </div>
+
+        <!-- TAB 1: 5 Realms x 5 Ascension Tiers + Daily Calamity + 5 Sects -->
+        <div class="hub-pane" id="pane-realm">
+          <div class="realm-strip" id="realm-strip"></div>
+          <div class="tier-strip" id="tier-strip"></div>
+          <div class="realm-preview" id="realm-preview">
+            <img class="realm-boss-thumb" id="realm-boss-thumb" src="./boss-1-wolf.webp" alt="" />
+            <div class="realm-preview-info">
+              <div class="realm-preview-title" id="realm-preview-title">一劫·青岚古坛</div>
+              <div class="realm-preview-boss" id="realm-preview-boss">黑风狼王 · 疾扑猛击 · 猩红狼爪冲击波</div>
+              <div class="realm-preview-hint" id="realm-preview-hint">通关解锁第2劫域【幽冥竹海】</div>
+            </div>
+          </div>
+
+          <div class="daily-card" id="daily-card">
+            <div class="daily-card-top">
+              <span class="daily-tag" id="daily-tag">今日天劫</span>
+              <span class="daily-streak" id="daily-streak">连签 0 天</span>
+              <span class="daily-reward" id="daily-reward">首通+180石+120铁</span>
+            </div>
+            <div class="daily-mod" id="daily-mod">【万剑齐鸣】开局赠青莲飞剑Lv.2 · 妖魔血量+25%</div>
+          </div>
+
+          <!-- Tier-1 Online World Raid / 1v1 Race + Zero-Code Daily Same-Seed Entry -->
+          <div class="arena-hub-card" id="arena-hub-card">
+            <div class="arena-hub-head">
+              <span class="arena-hub-badge" id="arena-hub-badge">全服共斗 · 灭世魔尊</span>
+              <span class="arena-hub-hero" id="arena-hub-hero">今日英雄：读取中...</span>
+            </div>
+            <div class="arena-raid-track is-hidden" id="arena-raid-track">
+              <div class="arena-raid-fill" id="arena-raid-fill"></div>
+              <span class="arena-raid-hp" id="arena-raid-hp">100,000 / 100,000</span>
+            </div>
+            <div class="arena-hub-acts">
+              <button class="btn-arena-raid is-hidden" id="btn-hub-raid" type="button">共斗魔尊</button>
+              <button class="btn-arena-pvp is-hidden" id="btn-hub-pvp" type="button">1v1渡劫竞速</button>
+              <button class="btn-arena-code" id="btn-hub-daily" type="button">每日全服同题</button>
+            </div>
+          </div>
+
+          <div class="champ-strip is-hidden" id="champ-strip">
+            <span class="champ-badge" id="champ-badge">本周天榜剑首</span>
+            <span class="champ-text" id="champ-text"></span>
+          </div>
+          <div class="supporter-pill is-hidden" id="supporter-pill">墨羽老粉伴生剑魄已护体</div>
+
+          <div class="sect-strip-head" id="sect-strip-head">宗门心法（已解锁 3/5 · 左右切换）</div>
+          <div class="sect-row" id="sect-row"></div>
+        </div>
+
+        <!-- TAB 2: 6-Slot Soul Gear Forge, Refinement (+20) & 3-to-1 Rarity Fusion (Common -> Immortal Red) -->
+        <div class="hub-pane is-hidden" id="pane-gear">
+          <div class="forge-bar">
+            <button class="btn-forge" id="btn-forge-1" type="button">灵炉锻宝 (50精铁)</button>
+            <button class="btn-forge-multi" id="btn-forge-5" type="button">五连开炉 (220精铁)</button>
+          </div>
+          <div class="forge-toast is-hidden" id="forge-toast"></div>
+          <div class="gear-grid" id="gear-grid"></div>
+        </div>
+
+        <!-- TAB 3: 6 Permanent Meridian Trees (Lv.0 -> Lv.10) -->
+        <div class="hub-pane is-hidden" id="pane-meta">
+          <div class="meta-box">
+            <div class="meta-head">
+              <span id="ui-meta-title">灵根永久修为（万世传承 · 助君破五重天、闯百层塔）</span>
+            </div>
+            <div class="meta-btns" id="meta-btns"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Ascension Codex (Sub-tabbed: 18 Claimable Bounties | 5 APEX Recipes) -->
+        <div class="hub-pane is-hidden" id="pane-codex">
+          <div class="codex-subtabs">
+            <button class="codex-subtab sub-tab is-active" id="subtab-goal" data-sub="goal" type="button">18项悬赏</button>
+            <button class="codex-subtab sub-tab" id="subtab-evo" data-sub="evo" type="button">五大绝世谱</button>
+          </div>
+          <div class="codex-box" id="codex-pane-goal">
+            <div class="codex-sec-title" id="codex-goal-head">飞升悬赏（18项传世伟业 · 点领灵石精铁）</div>
+            <div class="codex-goal-list" id="codex-goal-list"></div>
+          </div>
+          <div class="codex-box is-hidden" id="codex-pane-evo">
+            <div class="codex-sec-title" id="codex-evo-head">五大绝世神通合成谱（双法宝修至 Lv.2 即刻觉醒）</div>
+            <div class="evo-recipe-list" id="evo-recipe-list"></div>
+          </div>
+        </div>
+
+        <div class="start-scroll-cue" id="start-scroll-cue" aria-hidden="true">下滑查看全服共斗与五大宗门</div>
+
+        <div class="start-actions">
+          <button class="btn btn-jade" id="btn-start-realm" type="button">拔剑 · 青岚古坛 · 一重天</button>
+          <button class="btn btn-outline" id="btn-start-daily" type="button">每日天劫</button>
+        </div>
+
+        <button class="btn-ftue-full-hub" id="btn-ftue-full-hub" type="button">展开完整剑冢大厅</button>
+
+        <div class="start-compliance-foot" id="start-compliance-foot">12+ 适龄提示 · 部分美术经AI辅助生成</div>
+      </div>
+    </div>
+
+    <!-- Pause Modal (shared contract with engine.js) -->
+    <div class="modal-mask is-hidden" id="modal-pause">
+      <div class="scroll-card modal-card pause-card">
+        <div class="res-top">
+          <div>
+            <div class="card-badge gold" id="pause-badge">剑息暂歇 · 御剑中枢</div>
+            <div class="res-title" id="pause-title">渡劫暂停</div>
+          </div>
+          <button class="btn-mini pause-mute-btn" id="btn-pause-mute" type="button">音效：开启</button>
+        </div>
+        <div class="pause-controls-bar" id="pause-controls-bar">
+          <span class="ctrl-mobile-only">单指拖动御剑 · 红圈变金点【瞬闪】破招 · 剑意满点【开匣】</span>
+          <span class="ctrl-desktop-only">WASD/方向键移动 · Space 瞬闪破招 · E/Q 万剑归宗 · Esc 暂停</span>
+        </div>
+        <div class="pause-build-section">
+          <div class="pause-build-head" id="pause-build-head">当前本命法宝与神通</div>
+          <div class="pause-build-list" id="pause-build-list"></div>
+        </div>
+        <div class="pause-actions">
+          <button class="btn btn-jade pause-act-primary" id="btn-pause-resume" type="button">继续渡劫</button>
+          <div class="pause-act-row">
+            <button class="btn btn-outline" id="btn-pause-restart" type="button">重开本局</button>
+            <button class="btn btn-outline" id="btn-pause-hub" type="button">返回山门</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Choice Relic Upgrade Modal -->
+    <div class="modal-mask is-hidden" id="modal-levelup">
+      <div class="scroll-card modal-card levelup-card">
+        <div class="card-badge gold" id="lu-badge">破境悟道 · 三选一法宝</div>
+        <div class="lu-sub" id="lu-sub">双法宝同修 Lv.2，即可在悟道或开匣中觉醒【绝世神通】</div>
+        <div class="lu-list lu-cards" id="lu-list"></div>
+        <div class="lu-footer">
+          <button class="btn-reroll" id="btn-reroll" type="button">逆天改命 · 重随法宝 (2)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Golden Sword Casket Triple Blessing Modal -->
+    <div class="modal-mask is-hidden" id="modal-chest">
+      <div class="scroll-card modal-card chest-card">
+        <div class="card-badge gold" id="chest-badge">天赐剑匣 · 三重奇遇</div>
+        <div class="lu-sub" id="chest-sub">剑傀伏诛，匣中秘宝尽归道友囊中！</div>
+        <div class="chest-list" id="chest-list"></div>
+        <button class="btn btn-jade chest-claim" id="btn-chest-claim" type="button">尽数收入剑匣</button>
+      </div>
+    </div>
+
+    <!-- Settlement Dossier Modal -->
+    <div class="modal-mask is-hidden" id="modal-result">
+      <div class="scroll-card modal-card result-card">
+        <div class="res-top">
+          <div>
+            <div class="card-badge" id="res-series">墨羽 · 剑匣渡劫</div>
+            <div class="res-title" id="res-title">一剑开天门 · 渡劫飞升</div>
+          </div>
+          <div class="res-stamp" id="res-stamp">渡劫成功</div>
+        </div>
+        <div class="result-scroll-body">
+          <div class="res-unlock-banner is-hidden" id="res-unlock-banner"></div>
+          <div class="res-score-row">
+            <div>
+              <div class="res-score-k" id="res-score-k">综合道行评定</div>
+              <div class="res-score-v" id="res-score-v">12,480</div>
+            </div>
+            <div class="res-beat" id="res-beat">此局剑道凌驾约 95% 同道</div>
+          </div>
+          <div class="res-stats" id="res-stats"></div>
+          <div class="dps-box is-hidden" id="res-dps"></div>
+          <div class="res-build" id="res-build"></div>
+          <div class="res-hook" id="res-hook"></div>
+          <div class="res-dare" id="res-dare"></div>
+          <div class="res-stage-badge is-hidden" id="res-stage-badge"></div>
+          <div class="share-box is-hidden" id="share-box"></div>
+          <div class="poster-preview-wrap is-hidden" id="poster-preview-wrap">
+            <img class="poster-preview-img" id="poster-preview-img" alt="渡劫战报海报" />
+            <div class="poster-preview-hint" id="poster-preview-hint">
+              <span class="ctrl-mobile-only">长按上方 3:4 渡劫战报保存或转发</span>
+              <span class="ctrl-desktop-only">右键或点击下方按钮保存 3:4 渡劫战报</span>
+            </div>
+          </div>
+          <div class="res-growth-row is-hidden" id="res-growth-row">
+            <button class="btn-comment is-hidden" id="btn-comment" type="button">带图评论盖楼晒构筑</button>
+            <button class="btn-note is-hidden" id="btn-note" type="button">发渡劫挑战笔记</button>
+          </div>
+          <div class="res-social">
+            <button class="btn-share" id="btn-share" type="button">分享战报图</button>
+            <button class="btn-save-poster" id="btn-save-poster" type="button">存图</button>
+            <button class="btn-rank is-hidden" id="btn-rank" type="button">天榜</button>
+            <button class="btn-reward is-hidden" id="btn-reward" type="button">赞赏</button>
+          </div>
+          <div class="res-xhs-tip is-hidden" id="res-xhs-tip">点右上角「···」收藏小工具 · 跨设备云存档自动守护，与宗门同道共闯五界</div>
+        </div>
+        <div class="res-actions">
+          <button class="btn btn-jade" id="btn-replay" type="button">再问此界</button>
+          <button class="btn btn-outline" id="btn-home" type="button">开炉 / 灵根 / 剑录</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Online World Raid / 1v1 Seeded Race / Zero-Code Daily Same-Seed Modal -->
+    <div class="modal-mask is-hidden" id="modal-arena">
+      <div class="scroll-card modal-card arena-card">
+        <div class="res-top">
+          <div>
+            <div class="card-badge gold" id="arena-badge">天界共斗 · 联机与同题殿</div>
+            <div class="res-title" id="arena-title">全服共斗 / 1v1竞速 / 每日同题</div>
+          </div>
+          <button class="btn-mini" id="btn-arena-close" type="button">关闭</button>
+        </div>
+
+        <div class="arena-tabs" id="arena-tabs">
+          <button class="arena-tab is-active" id="atab-raid" data-atab="raid" type="button">全服共斗</button>
+          <button class="arena-tab" id="atab-pvp" data-atab="pvp" type="button">1v1竞速</button>
+          <button class="arena-tab" id="atab-daily" data-atab="daily" type="button">每日同题</button>
+        </div>
+
+        <!-- Preset Cultivator Nickname Strip (Zero free-text input!) -->
+        <div class="arena-nick-row" id="arena-nick-row">
+          <span class="arena-nick-label" id="arena-nick-label">道号：</span>
+          <div class="arena-nick-pills" id="arena-nick-pills"></div>
+        </div>
+
+        <!-- Pane 1: Global World Boss Raid -->
+        <div class="arena-pane" id="apane-raid">
+          <div class="raid-detail-box">
+            <div class="raid-boss-row">
+              <img class="realm-boss-thumb" src="./boss-5-dragon.webp" alt="" />
+              <div class="raid-boss-meta">
+                <div class="raid-boss-name" id="raid-boss-name">灭世魔尊 · 九霄魔龙</div>
+                <div class="raid-boss-stat" id="raid-boss-stat">全服剩余血量 100,000 · 今日击破 0 次</div>
+                <div class="raid-boss-top" id="raid-boss-top">今日最高单击：墨羽先锋 (0 伤)</div>
+              </div>
+            </div>
+            <div class="arena-raid-track">
+              <div class="arena-raid-fill" id="raid-modal-fill"></div>
+              <span class="arena-raid-hp" id="raid-modal-hp">100,000 / 100,000</span>
+            </div>
+            <div class="raid-rule-tip" id="raid-rule-tip">60秒极限输出灭世魔尊，战后自动上报真实全服伤害并角逐今日英雄榜！</div>
+          </div>
+          <button class="btn btn-jade arena-full-btn" id="btn-launch-raid" type="button">拔剑共斗 · 讨伐灭世魔尊</button>
+        </div>
+
+        <!-- Pane 2: Live 1v1 3-Min Seeded Race -->
+        <div class="arena-pane is-hidden" id="apane-pvp">
+          <div class="pvp-desc" id="pvp-desc">同种子 3 分钟渡劫竞速！每斩 20 妖或斩首妖傀，实时给异地对手空投精英雷劫怪！</div>
+          <div class="pvp-act-row">
+            <button class="btn btn-jade" id="btn-pvp-quick" type="button">随机秒匹 1v1</button>
+            <button class="btn btn-outline" id="btn-pvp-create" type="button">建4位约战房</button>
+          </div>
+          <div class="pvp-room-box is-hidden" id="pvp-room-box">
+            <div class="pvp-room-code" id="pvp-room-code">房号：----</div>
+            <div class="pvp-room-status" id="pvp-room-status">等待道友入房...</div>
+            <div class="share-box" id="pvp-invite-text"></div>
+            <button class="btn-mini" id="btn-pvp-cancel" type="button">离开房间</button>
+          </div>
+          <div class="pvp-join-head" id="pvp-join-head">或点下方小键盘输入 4 位约战房号：</div>
+        </div>
+
+        <!-- Pane 3: Zero-Code UTC+8 Global Daily Same-Seed & Fixed Stage/Floor Trials -->
+        <div class="arena-pane is-hidden" id="apane-daily">
+          <div class="daily-same-card">
+            <div class="daily-same-date" id="daily-same-date">2027.01.02 全服同题 · 零口令自动一致</div>
+            <div class="daily-same-mod" id="daily-same-mod">青岚古坛 · 【万剑齐鸣】</div>
+            <div class="daily-same-tip" id="daily-same-tip">全服按北京时间每日自动锁定同一妖潮、秘境与法宝刷新序列，无需输入任何口令，凭今日日期或魔塔层号即可隔空同盘比拼！</div>
+            <button class="btn btn-jade arena-full-btn" id="btn-launch-daily-seed" type="button">拔剑入局 · 今日全服同题</button>
+          </div>
+          <div class="daily-stage-head" id="daily-stage-head">或选固定魔塔层号 / 境界编号同盘试炼：</div>
+          <div class="daily-stage-grid" id="daily-stage-grid"></div>
+        </div>
+
+        <!-- 4-Char Room Keypad (Online 1v1 Race Only) -->
+        <div class="keypad-wrap is-hidden" id="arena-keypad-wrap">
+          <div class="keypad-display-row">
+            <div class="keypad-display" id="keypad-display">- - - -</div>
+            <button class="keypad-act-btn" id="btn-kp-back" type="button">退格</button>
+            <button class="keypad-act-btn" id="btn-kp-clear" type="button">清空</button>
+          </div>
+          <div class="keypad-grid" id="keypad-grid"></div>
+          <button class="btn btn-jade arena-full-btn" id="btn-kp-go" type="button">进入 4 位约战房</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- XHS Weekly Leaderboard Modal -->
+    <div class="modal-mask is-hidden" id="modal-rank">
+      <div class="scroll-card modal-card rank-card">
+        <div class="res-top">
+          <div class="res-title" id="rank-title">剑匣渡劫 · 本周飞升天榜</div>
+          <button class="btn-mini" id="btn-rank-close" type="button">关闭</button>
+        </div>
+        <div class="rank-mine" id="rank-mine">吾之名次：天榜感应中...</div>
+        <div class="rank-list" id="rank-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./xhs-bridge.js"></script>
+  <script src="./online-arena.js"></script>
+  <script src="./locale.js"></script>
+  <script src="./data-content.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="./engine.js"></script>
+  <script src="../../hub-bar.js"></script>
+  <script async src="https://moyuziya.github.io/studio-portfolio/telemetry.js" data-site="yumo-playables"></script>
+</body>
+</html>

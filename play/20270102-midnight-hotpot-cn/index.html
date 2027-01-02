@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#162238">
+  <link rel="icon" type="image/png" href="./assets/sprites/tripe_crispy.png">
+  <title>抢毛肚！深夜九宫格</title>
+  <link rel="stylesheet" href="./styles.css">
+  <meta name="description" content="雪夜灯笼下沸腾的紫铜九宫格火锅！中心格1.6倍猛火抢七上八下脆毛肚，边角格0.55倍慢炖藏菜，漏勺抄底、泼冰酸梅汤、干辣椒暴沸、碗里塞烂蒜四招桌下互坑！含油碟vs麻酱四大蘸料阵营、12位抢菜劲敌、48种食材、100夜暖心食客与留筷线、每日全服夜宵同锅与1v1双人联机抢锅！">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="抢毛肚！深夜九宫格">
+  <meta property="og:description" content="雪夜灯笼下沸腾的紫铜九宫格火锅！中心格1.6倍猛火抢七上八下脆毛肚，边角格0.55倍慢炖藏菜，漏勺抄底、泼冰酸梅汤、干辣椒暴沸、碗里塞烂蒜四招桌下互坑！含油碟vs麻酱四大蘸料阵营、12位抢菜劲敌、48种食材、100夜暖心食客与留筷线、每日全服夜宵同锅与1v1双人联机抢锅！">
+  <meta property="og:url" content="https://moyuziya.github.io/play/play/20270102-midnight-hotpot-cn/index.html">
+  <meta property="og:image" content="https://moyuziya.github.io/play/assets/midnight-hotpot-cover.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="抢毛肚！深夜九宫格">
+  <meta name="twitter:description" content="雪夜灯笼下沸腾的紫铜九宫格火锅！中心格1.6倍猛火抢七上八下脆毛肚，边角格0.55倍慢炖藏菜，漏勺抄底、泼冰酸梅汤、干辣椒暴沸、碗里塞烂蒜四招桌下互坑！含油碟vs麻酱四大蘸料阵营、12位抢菜劲敌、48种食材、100夜暖心食客与留筷线、每日全服夜宵同锅与1v1双人联机抢锅！">
+  <meta name="twitter:image" content="https://moyuziya.github.io/play/assets/midnight-hotpot-cover.webp">
+  <link rel="canonical" href="https://moyuziya.github.io/play/play/20270102-midnight-hotpot-cn/index.html">
+</head>
+<body class="mh-body" data-phase="title" data-mode="story">
+  <div id="app" class="app">
+    <div id="stageWrap" class="stage-wrap">
+      <canvas id="stage" class="stage-canvas" aria-label="深夜九宫格火锅舞台"></canvas>
+    </div>
+
+    <section id="titleOverlay" class="title-overlay">
+      <div class="title-top-crest">
+        <div class="title-meta-row">
+          <span id="titleStudioPill" class="meta-pill studio-pill"></span>
+          <span id="titleDailyBadge" class="meta-pill daily-pill hidden"></span>
+          <button id="titleStreakPill" class="meta-pill streak-pill hidden" type="button" aria-label="每日连签礼"></button>
+          <button id="btnTitleVersion" class="meta-pill version-pill" type="button" aria-label="版本与鸣谢">v2.2.0</button>
+        </div>
+        <h1 id="titleMain" class="title-main"></h1>
+        <p id="titleSub" class="title-sub"></p>
+        <div class="title-nav-row" id="titleNavRow">
+          <button id="navRivals" class="nav-chip" type="button" data-drawer="rivals"></button>
+          <button id="navStory" class="nav-chip" type="button" data-drawer="story"></button>
+          <button id="navShop" class="nav-chip" type="button" data-drawer="shop"></button>
+          <button id="navCodex" class="nav-chip" type="button" data-drawer="codex"></button>
+          <button id="navAch" class="nav-chip" type="button" data-drawer="achievements"></button>
+        </div>
+      </div>
+
+      <div class="title-bottom-deck">
+        <div id="sauceRow" class="sauce-row" role="group" aria-label="蘸料阵营"></div>
+        <div id="modeRow" class="mode-row" role="group" aria-label="游玩模式"></div>
+        <div id="modeDescLine" class="mode-desc-line"></div>
+        <div class="title-cta-row">
+          <button id="btnStartMain" class="btn-primary cta-main" type="button"></button>
+          <button id="btnContextTitle" class="btn-brass cta-side" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <header id="hudTop" class="hud-top hidden">
+      <div class="hud-left">
+        <button id="btnPause" class="ibtn" type="button" aria-label="菜单"></button>
+        <button id="btnMute" class="ibtn" type="button" aria-label="音效"></button>
+      </div>
+      <div class="hud-center">
+        <div class="hud-score-row">
+          <span id="hudModeBadge" class="hud-badge"></span>
+          <span id="hudTimer" class="hud-timer"></span>
+          <span id="hudLives" class="hud-lives hidden"></span>
+          <span id="hudCombo" class="hud-combo hidden"></span>
+        </div>
+        <div class="hud-vs-row">
+          <span id="hudMyScore" class="hud-score me"></span>
+          <i class="hud-bar-track"><b id="hudFeverFill"></b></i>
+          <span id="hudRivalScore" class="hud-score rival"></span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <span id="hudCoins" class="hud-coins"></span>
+      </div>
+    </header>
+
+    <div id="p2TopTray" class="p2-tray hidden">
+      <div class="p2-drops" id="p2DropRow"></div>
+      <div class="p2-skills" id="p2SkillRow"></div>
+      <div class="p2-info">
+        <div class="p2-meta-line">
+          <span id="p2Label" class="p2-label"></span>
+          <span id="p2Score" class="p2-score"></span>
+        </div>
+        <i class="p2-boil-track"><b id="p2BoilFill"></b></i>
+      </div>
+    </div>
+
+    <div id="storyOrderBar" class="order-bar hidden"></div>
+
+    <div id="storyBanner" class="story-banner hidden" aria-live="polite">
+      <img id="storyBannerImg" class="story-banner-img" alt="">
+      <div class="story-banner-copy">
+        <span id="storyBannerName" class="story-banner-name"></span>
+        <span id="storyBannerLine" class="story-banner-line"></span>
+      </div>
+    </div>
+
+    <div id="tutPill" class="tut-pill hidden" aria-live="polite"></div>
+
+    <div id="onlineRoomChip" class="online-chip hidden">
+      <span class="live-dot"></span>
+      <span id="onlineChipText"></span>
+      <button id="btnOnlineLeave" class="chip-close" type="button" aria-label="离开"></button>
+    </div>
+
+    <div id="sandboxBar" class="sandbox-bar hidden"></div>
+
+    <div id="mercyBanner" class="mercy-banner hidden">
+      <div class="mercy-head">
+        <span id="mercyBadge" class="mercy-badge"></span>
+        <span id="mercyTitle" class="mercy-title"></span>
+      </div>
+      <div id="mercyHint" class="mercy-hint"></div>
+      <div class="mercy-actions">
+        <button id="btnMercyLeave" class="btn-jade mercy-btn" type="button"></button>
+        <button id="btnMercyTake" class="btn-brass mercy-btn" type="button"></button>
+      </div>
+    </div>
+
+    <div id="clashOverlay" class="clash-overlay hidden">
+      <div class="clash-info">
+        <div class="clash-title" id="clashTitle"></div>
+        <div class="clash-meter"><i id="clashFill"></i></div>
+      </div>
+      <button id="btnClashTap" class="clash-tap-btn" type="button"></button>
+    </div>
+
+    <div id="bottomTray" class="bottom-tray hidden">
+      <div id="ingredientTray" class="ingredient-tray"></div>
+      <div id="boilRow" class="boil-row">
+        <span id="boilLabel" class="boil-label"></span>
+        <div class="boil-track">
+          <b id="boilMeterFill"></b>
+          <em class="boil-tick t20"></em>
+          <em class="boil-tick t40"></em>
+          <em class="boil-tick t60"></em>
+        </div>
+        <span id="boilMeterVal" class="boil-val">0</span>
+      </div>
+      <div class="action-tray">
+        <div id="skillTray" class="skill-tray"></div>
+      </div>
+      <div id="pcKeyLegend" class="pc-key-legend"></div>
+    </div>
+
+    <div id="pauseModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <div class="modal-card compact-card">
+        <div class="modal-head">
+          <h2 id="pauseTitle" class="modal-title"></h2>
+          <button id="btnPauseClose" class="ibtn" type="button" aria-label="关闭"></button>
+        </div>
+        <div class="modal-body pause-body">
+          <div id="pauseStats" class="pause-stats"></div>
+          <div class="pause-actions">
+            <button id="btnResume" class="btn-primary full-btn" type="button"></button>
+            <button id="btnRestart" class="btn-brass full-btn" type="button"></button>
+            <button id="btnOpenShopPause" class="btn-ghost full-btn" type="button"></button>
+            <button id="btnBackHome" class="btn-ghost full-btn" type="button"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="drawerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="modal-card drawer-card">
+        <div class="modal-head">
+          <div class="drawer-head-left">
+            <h2 id="drawerTitle" class="modal-title"></h2>
+            <span id="drawerSubBadge" class="drawer-badge"></span>
+          </div>
+          <button id="btnDrawerClose" class="ibtn" type="button" aria-label="关闭"></button>
+        </div>
+        <div id="drawerTabs" class="drawer-tabs hidden"></div>
+        <div id="drawerBody" class="modal-body drawer-body"></div>
+      </div>
+    </div>
+
+    <div id="muralModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="muralModalTitle">
+      <div class="modal-card mural-modal-card">
+        <div class="modal-head">
+          <h2 id="muralModalTitle" class="modal-title"></h2>
+          <button id="btnMuralClose" class="ibtn" type="button" aria-label="关闭"></button>
+        </div>
+        <div id="muralModalBody" class="modal-body mural-modal-body">
+          <div class="mural-art-wrap">
+            <img id="muralArtImg" class="mural-art-img" src="./assets/reunion_mural.jpg" alt="百客团圆壁画">
+          </div>
+          <div id="muralEndingBox" class="mural-ending-box"></div>
+          <div id="muralPiecesGrid" class="mural-pieces-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="aboutModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <div class="modal-card compact-card">
+        <div class="modal-head">
+          <h2 id="aboutTitle" class="modal-title"></h2>
+          <button id="btnAboutClose" class="ibtn" type="button" aria-label="关闭"></button>
+        </div>
+        <div id="aboutBody" class="modal-body about-body"></div>
+      </div>
+    </div>
+
+    <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-card compact-card">
+        <div class="modal-head">
+          <h2 id="confirmTitle" class="modal-title"></h2>
+          <button id="btnConfirmCancelX" class="ibtn" type="button" aria-label="关闭"></button>
+        </div>
+        <div class="modal-body confirm-body">
+          <p id="confirmMsg" class="confirm-msg"></p>
+          <div class="confirm-actions">
+            <button id="btnConfirmOk" class="btn-primary flex-btn" type="button"></button>
+            <button id="btnConfirmCancel" class="btn-ghost flex-btn" type="button"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="resultModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="modal-card result-card">
+        <div class="modal-head">
+          <h2 id="resultTitle" class="modal-title"></h2>
+          <button id="btnResultClose" class="ibtn" type="button" aria-label="关闭"></button>
+        </div>
+        <div id="resultBody" class="modal-body result-body">
+          <div class="poster-frame">
+            <img id="posterPreviewImg" class="poster-img" alt="3:4 深夜食单">
+          </div>
+          <div class="result-details-col">
+            <div id="resultQuote" class="result-quote hidden"></div>
+            <div id="resultSummary" class="result-summary"></div>
+            <div id="resultAchList" class="result-ach-list hidden"></div>
+            <div id="resultGrowthBar" class="result-growth-bar">
+              <button id="btnPosterComment" class="btn-jade small-btn hidden" type="button"></button>
+              <button id="btnPosterNote" class="btn-brass small-btn hidden" type="button"></button>
+              <button id="btnPosterSave" class="btn-brass small-btn" type="button"></button>
+              <button id="btnPosterShare" class="btn-jade small-btn" type="button"></button>
+              <button id="btnResultReward" class="btn-ghost small-btn hidden" type="button"></button>
+            </div>
+            <div id="resultNavBar" class="result-nav-bar">
+              <button id="btnResultNext" class="btn-primary flex-btn" type="button"></button>
+              <button id="btnResultMural" class="btn-jade flex-btn hidden" type="button"></button>
+              <button id="btnResultRetry" class="btn-brass flex-btn" type="button"></button>
+              <button id="btnResultHome" class="btn-ghost flex-btn" type="button"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastHost" class="toast-host" aria-live="polite"></div>
+  </div>
+
+  <script src="./xhs-bridge.js"></script>
+  <script src="./online-arena.js"></script>
+  <script src="./locale.js"></script>
+  <script src="./sim-core.js"></script>
+  <script src="./renderer2d.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./poster.js"></script>
+  <script src="./game.js"></script>
+  <script src="../../hub-bar.js"></script>
+  <script async src="https://moyuziya.github.io/studio-portfolio/telemetry.js" data-site="yumo-playables"></script>
+</body>
+</html>

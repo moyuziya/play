@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <link rel="icon" href="./stage-prologue.webp" />
+  <title>逆天改命 · 开局三抽定百年</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="description" content="开局十抽锁三张天命神卡！12组命格羁绊共鸣 + 5重天劫高难冲榜 + 六大传世神物十阶淬炼 + 2-4人在线同命竞速房 + 12大主题天命局 + 44款黑金封神画卷！">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="逆天改命：开局三抽定百年">
+  <meta property="og:description" content="开局十抽锁三张天命神卡！12组命格羁绊共鸣 + 5重天劫高难冲榜 + 六大传世神物十阶淬炼 + 2-4人在线同命竞速房 + 12大主题天命局 + 44款黑金封神画卷！">
+  <meta property="og:url" content="https://moyuziya.github.io/play/play/20261226-life-simulator-cn/index.html">
+  <meta property="og:image" content="https://moyuziya.github.io/play/assets/life-simulator-cover.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="逆天改命：开局三抽定百年">
+  <meta name="twitter:description" content="开局十抽锁三张天命神卡！12组命格羁绊共鸣 + 5重天劫高难冲榜 + 六大传世神物十阶淬炼 + 2-4人在线同命竞速房 + 12大主题天命局 + 44款黑金封神画卷！">
+  <meta name="twitter:image" content="https://moyuziya.github.io/play/assets/life-simulator-cover.webp">
+  <link rel="canonical" href="https://moyuziya.github.io/play/play/20261226-life-simulator-cn/index.html">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Top Atmospheric Era Cinema Banner -->
+    <header class="era-stage" id="era-stage">
+      <img class="era-bg-img" id="era-bg-img" src="./stage-prologue.webp" alt="" />
+      <canvas class="era-fx-canvas" id="fx-canvas"></canvas>
+      <div class="era-scrim"></div>
+
+      <div class="top-bar">
+        <div class="brand-col">
+          <div class="series-tag" id="ui-series">墨羽 · 逆天封神录</div>
+          <div class="era-headline">
+            <span class="era-name" id="era-name">逆天改命 · 开局三抽</span>
+            <span class="age-badge is-hidden" id="age-badge">0岁</span>
+          </div>
+          <div class="era-sub" id="era-sub">连抽天命神卡 · 凡人逆袭修仙称霸</div>
+        </div>
+        <div class="top-actions">
+          <button class="pill-btn" id="btn-codex" type="button">封神族谱<span class="tab-dot is-hidden" id="dot-codex"></span></button>
+          <button class="icon-btn" id="btn-mute" type="button" aria-label="静音">
+            <svg id="icon-snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <svg id="icon-snd-off" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="era-bottom-strip">
+        <span class="track-pill" id="track-pill">潜龙待渊</span>
+        <span class="dynasty-pill" id="dynasty-pill">第1代 · 微末崛起</span>
+        <span class="dust-pill" id="dust-pill">星尘 60</span>
+        <span class="seed-pill" id="seed-pill">今日争霸</span>
+      </div>
+    </header>
+
+    <!-- Live 5-Attribute + Mood Gilded Instrument Strip -->
+    <section class="stats-hud is-hidden" id="stats-hud">
+      <div class="stat-grid" id="stat-grid"></div>
+      <div class="mood-bar-row">
+        <span class="mood-label" id="mood-label">心境</span>
+        <div class="mood-track"><div class="mood-fill" id="mood-fill"></div></div>
+        <span class="mood-val" id="mood-val">70</span>
+      </div>
+    </section>
+
+    <!-- Sticky 2-4P Online Race Standings Bar (stays pinned above scroll & Crossroads choices!) -->
+    <div class="arena-race-hud is-hidden" id="arena-race-hud">
+      <div class="arena-race-seats" id="arena-race-seats"></div>
+      <div class="arena-race-ticker" id="arena-race-ticker">全房同命竞速进行中 · 每10年实时播报大事</div>
+      <div class="arena-emote-row" id="arena-emote-row">
+        <button class="arena-emote-btn" data-emote="ascend" type="button">飞升了</button>
+        <button class="arena-emote-btn" data-emote="rich" type="button">爆富啦</button>
+        <button class="arena-emote-btn" data-emote="rip" type="button">寄了</button>
+        <button class="arena-emote-btn" data-emote="duel" type="button">来战</button>
+      </div>
+    </div>
+
+    <!-- MAIN SCROLLABLE STAGE -->
+    <main class="main-body" id="main-body">
+      <section class="setup-view" id="view-setup">
+        <div class="mode-switch-row">
+          <button class="mode-seg is-active" id="btn-mode-daily" type="button">今日争霸</button>
+          <button class="mode-seg" id="btn-mode-free" type="button">逆天重开</button>
+          <button class="mode-seg" id="btn-mode-duel" type="button">同盘对决</button>
+          <button class="mode-seg is-hidden" id="btn-mode-arena" type="button">在线2-4人</button>
+        </div>
+
+        <div class="season-banner is-hidden" id="season-banner"></div>
+        <div class="champion-banner is-hidden" id="champion-banner"></div>
+        <div class="supporter-banner is-hidden" id="supporter-banner"></div>
+        <div class="challenge-target-banner is-hidden" id="challenge-target-banner"></div>
+        <div class="daily-hook-bar" id="daily-hook-bar"></div>
+        <div class="heritage-banner is-hidden" id="heritage-banner"></div>
+
+        <!-- Online 2-4P Same-Fate Racing Lobby -->
+        <div class="arena-panel is-hidden" id="online-arena-panel">
+          <div class="arena-head">
+            <div>
+              <div class="arena-title" id="arena-title">在线 2-4 人同命盘竞速房</div>
+              <div class="arena-sub" id="arena-sub">全房共享相同十抽三池与百年奇遇，实时播报飞升/爆富/暴毙</div>
+            </div>
+            <button class="mini-ghost-btn" id="btn-arena-nick" type="button">道号：青莲散修</button>
+          </div>
+          <div class="arena-entry-btns" id="arena-entry-btns">
+            <button class="btn-growth-primary" id="btn-arena-quick" type="button">随机秒匹 (2-4人)</button>
+            <button class="btn-growth-secondary" id="btn-arena-create" type="button">建房开黑</button>
+            <button class="mini-gold-btn arena-join-btn" id="btn-arena-join" type="button">输房号进房</button>
+          </div>
+          <div class="arena-status-line is-hidden" id="arena-status-line"></div>
+          <div class="arena-lobby-box is-hidden" id="arena-lobby-box">
+            <div class="arena-room-bar">
+              <span class="arena-room-label">房间暗号</span>
+              <span class="arena-room-code" id="arena-room-code">----</span>
+              <button class="mini-ghost-btn" id="btn-arena-leave" type="button">离房</button>
+            </div>
+            <div class="arena-invite-box" id="arena-invite-box"></div>
+            <div class="arena-seats-list" id="arena-seats-list"></div>
+            <button class="btn-primary-gold arena-start-btn" id="btn-arena-start-now" type="button">立即发车（空位补拟真修士）</button>
+          </div>
+        </div>
+
+        <!-- 12 Named Fate Bureaus (#01-#12) + 2P Same-Device Showdown -->
+        <div class="duel-panel is-hidden" id="duel-setup-panel">
+          <div class="remote-challenge-box">
+            <div class="remote-challenge-meta">
+              <div class="remote-challenge-title">异地零口令同命盘 · 12 大固定天命局</div>
+              <div class="remote-challenge-desc">点选任意局号，异地好友选同一局号即共享完全相同十抽卡池与主题神卡！</div>
+            </div>
+            <div class="bureau-grid" id="bureau-grid"></div>
+          </div>
+          <div class="duel-divider">或线下同机面对面对决</div>
+          <div class="duel-panel-head">
+            <span class="duel-turn-badge" id="duel-turn-badge">同机双人对决 · 玩家一（甲）先手登台</span>
+            <button class="mini-gold-btn duel-rand-btn" id="btn-duel-rand" type="button">换命码</button>
+          </div>
+          <div class="duel-p1-banner is-hidden" id="duel-p1-banner"></div>
+          <div class="duel-dial-row" id="duel-dial-row">
+            <button class="duel-dial-btn" id="duel-dial-0" type="button">星</button>
+            <button class="duel-dial-btn" id="duel-dial-1" type="button">海</button>
+            <button class="duel-dial-btn" id="duel-dial-2" type="button">剑</button>
+            <button class="duel-dial-btn" id="duel-dial-3" type="button">龙</button>
+          </div>
+          <div class="duel-seed-hint" id="duel-seed-hint">四符同命暗码（点符切换 · 同卡池对决）</div>
+        </div>
+
+        <!-- Step 1: 10 Fate Cards -> Pick 3 (SSR Sorted Row 1!) -->
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title" id="step1-title">一、十抽锁 3 张神卡</div>
+              <div class="panel-hint" id="step1-hint">已锁 0/3 · 首排金彩 SSR 开启四大隐藏神轨</div>
+            </div>
+            <div class="panel-tools">
+              <button class="mini-gold-btn" id="btn-reroll" type="button">重抽</button>
+              <button class="mini-ghost-btn" id="btn-auto-pick" type="button">锁神卡</button>
+            </div>
+          </div>
+          <div class="synergy-banner is-hidden" id="setup-synergy-banner"></div>
+          <div class="mutex-hint-banner is-hidden" id="setup-mutex-banner"></div>
+          <div class="talent-grid" id="talent-grid"></div>
+        </div>
+
+        <!-- Tribulation Ascension Realm Selector (10h+ Depth Multiplier) -->
+        <div class="panel-card tribulation-card is-hidden" id="tribulation-card">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title" id="trib-title">天劫难度 · 风险越烈倍赏越丰</div>
+              <div class="panel-hint" id="trib-hint">自由重开模式生效 · 冲击五重天劫解锁高倍星尘</div>
+            </div>
+          </div>
+          <div class="tribulation-bar" id="tribulation-bar"></div>
+        </div>
+
+        <!-- Step 2: Allocate Starting Destiny Points -->
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title" id="step2-title">二、豪掷 20 点先天属性</div>
+              <div class="panel-hint" id="step2-hint">剩余点数：20</div>
+            </div>
+            <button class="mini-ghost-btn" id="btn-rand-stats" type="button">随机拉满</button>
+          </div>
+          <div class="alloc-list" id="alloc-list"></div>
+        </div>
+
+        <div class="compliance-footer" id="compliance-footer">适龄提示：12+（文字策略模拟，无付费/无自由聊天） · 含AI辅助美术与文案创作 · 进度本地/平台云端保存，零隐私采集</div>
+      </section>
+
+      <!-- Phase 2: Interactive Life Chronicle & Crossroads -->
+      <section class="life-view is-hidden" id="view-life">
+        <div class="challenge-target-banner is-hidden" id="life-challenge-banner"></div>
+        <div class="synergy-banner is-hidden" id="life-synergy-banner"></div>
+        <div class="active-talents-strip" id="active-talents-strip"></div>
+        <div class="timeline-feed" id="timeline-feed"></div>
+
+        <div class="choice-card is-hidden" id="choice-card">
+          <div class="choice-badge" id="choice-badge">逆天机缘 · 18岁</div>
+          <div class="choice-title" id="choice-title">十八岁 · 高考志愿表上的命运一笔</div>
+          <div class="choice-prompt" id="choice-prompt">你的一念之差，将改写此后数十年的因果轨迹</div>
+          <div class="choice-options" id="choice-options"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Sticky Action Dock -->
+    <footer class="bottom-dock" id="bottom-dock">
+      <div class="dock-setup" id="dock-setup">
+        <button class="btn-primary-gold" id="btn-start-life" type="button">一键锁神卡 · 立刻开冲 →</button>
+      </div>
+      <div class="dock-life is-hidden" id="dock-life">
+        <button class="dock-speed-btn" id="btn-speed" type="button">自动 1x</button>
+        <button class="btn-primary-gold dock-main-btn" id="btn-next-year" type="button">再闯一年</button>
+        <button class="dock-jump-btn" id="btn-jump-choice" type="button">直奔机缘</button>
+      </div>
+      <div class="dock-ended is-hidden" id="dock-ended">
+        <button class="btn-primary-gold" id="btn-open-ending" type="button">开启百年封神榜 →</button>
+      </div>
+    </footer>
+
+    <!-- Modal 1: Unified Obsidian-Gold-Crimson Ending Dossier + Sticky 4-CTA Footer -->
+    <div class="modal-mask is-hidden" id="modal-ending">
+      <div class="dossier-card">
+        <div class="dossier-scroll-body">
+          <div class="dossier-top">
+            <div>
+              <div class="dossier-series" id="end-series">墨羽 · 百年封神鉴证</div>
+              <div class="dossier-ending-name" id="end-name">万古剑尊 · 羽化飞升</div>
+              <div class="dossier-age" id="end-age">享年 128 岁</div>
+            </div>
+            <div class="dossier-top-right">
+              <button class="mini-ghost-btn dossier-close-btn" id="btn-end-close" type="button">回看历程</button>
+              <div class="dossier-stamp" id="end-stamp">万古剑尊</div>
+            </div>
+          </div>
+
+          <div class="dossier-score-box">
+            <div>
+              <div class="dossier-score-k" id="end-score-k">封神战力</div>
+              <div class="dossier-score-v" id="end-score-v">9,840</div>
+            </div>
+            <div class="dossier-tier-wrap">
+              <span class="dossier-tier" id="end-tier">SSR</span>
+              <span class="dossier-beat" id="end-beat">碾压 99% 平行人生</span>
+            </div>
+          </div>
+
+          <div class="dossier-epitaph" id="end-epitaph"></div>
+          <div class="challenge-verdict-banner is-hidden" id="end-challenge-verdict"></div>
+          <div class="dust-earn-banner is-hidden" id="end-dust-banner"></div>
+          <div class="champ-compare-bar is-hidden" id="end-champ-bar"></div>
+          <div class="challenge-code-card is-hidden" id="end-challenge-card">
+            <div class="challenge-code-label">本世同盘局号（已印入 3:4 封神画卷 · 好友选同局号直比）</div>
+            <div class="challenge-code-val" id="end-challenge-code">今日全服同命盘</div>
+            <div class="challenge-code-tip" id="end-challenge-tip">好友选同一局号或今日争霸即可复现相同开局卡池，看看谁先逆天改命！</div>
+          </div>
+
+          <div class="curve-card">
+            <div class="curve-title" id="end-curve-title">一生财富与心境起伏曲线</div>
+            <canvas id="curve-canvas" width="320" height="96"></canvas>
+          </div>
+
+          <div class="highlights-card">
+            <div class="highlights-title" id="end-hi-title">本世封神名场面</div>
+            <div class="highlights-list" id="end-hi-list"></div>
+          </div>
+
+          <!-- Tappable 3:4 Obsidian-Gold Legend Poster Preview -->
+          <div class="poster-preview-card is-dark" id="poster-preview-card">
+            <button class="poster-thumb-btn" id="btn-open-poster" type="button" aria-label="展开画卷">
+              <canvas class="poster-thumb-canvas" id="poster-canvas" width="720" height="960"></canvas>
+            </button>
+            <div class="poster-preview-meta">
+              <div class="poster-preview-title" id="poster-card-title">黑金赤焰 · 3:4 命运封神画卷</div>
+              <div class="poster-preview-hint" id="poster-card-hint">点击左侧画卷放大长按存图 · 含世家六维面板、轨迹峰谷与印章</div>
+              <div class="dossier-perk-row">
+                <button class="perk-pill-btn is-hidden" id="btn-post-note" type="button">发挑战笔记</button>
+                <button class="perk-pill-btn is-hidden" id="btn-rank" type="button">封神榜</button>
+                <button class="perk-pill-btn is-hidden" id="btn-reward" type="button">封神大喜 · 请喝灵茶</button>
+                <button class="perk-pill-btn" id="btn-share" type="button">复制战绩文</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="growth-toast is-hidden" id="end-growth-toast"></div>
+          <div class="share-box is-hidden" id="share-box" role="textbox" aria-readonly="true"></div>
+          <div class="follow-soft-tip is-hidden" id="end-follow-tip">喜欢这类剧情？点右上角「···」→ 关注作者，追更每日 20:00 新玩法</div>
+        </div>
+
+        <!-- Sticky 4-CTA Ending Footer (Zero Duplicate Buttons!) -->
+        <div class="dossier-footer">
+          <div class="dossier-footer-primary">
+            <button class="btn-primary-gold" id="btn-reincarnate" type="button">携1神卡转世称霸</button>
+            <button class="btn-growth-primary" id="btn-post-comment" type="button">展开 3:4 封神画卷</button>
+          </div>
+          <div class="dossier-footer-secondary">
+            <button class="btn-poster-save is-dark" id="btn-save-poster" type="button">存到相册</button>
+            <button class="btn-ghost is-dark-ghost" id="btn-quick-restart" type="button">不服再战</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 2: Reincarnation Talent Inheritance Picker -->
+    <div class="modal-mask is-hidden" id="modal-inherit">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <div class="sheet-title" id="inherit-title">轮回传承 · 锁选 1 张神卡带入下一世</div>
+        </div>
+        <div class="inherit-list" id="inherit-list"></div>
+        <button class="btn-ghost sheet-close-btn" id="btn-inherit-skip" type="button">空手转世，再启新命</button>
+      </div>
+    </div>
+
+    <!-- Modal 3: 4-Tab Dynasty Vault Codex -->
+    <div class="modal-mask is-hidden" id="modal-codex">
+      <div class="sheet-card codex-card">
+        <div class="sheet-head">
+          <div>
+            <div class="sheet-title" id="codex-title">封神族谱 · 传世卡库</div>
+            <div class="codex-sub" id="codex-sub">第1代 · 星尘 60 · 结局 0/44 · 神卡 0/60</div>
+          </div>
+          <button class="mini-ghost-btn" id="btn-codex-close" type="button">关闭</button>
+        </div>
+        <div class="codex-tabs">
+          <button class="codex-tab is-active" id="tab-codex-dynasty" type="button">传世神物<span class="tab-dot is-hidden" id="dot-tab-dynasty"></span></button>
+          <button class="codex-tab" id="tab-codex-lineage" type="button">封神族谱</button>
+          <button class="codex-tab" id="tab-codex-endings" type="button">结局 0/44</button>
+          <button class="codex-tab" id="tab-codex-talents" type="button">卡库 0/60</button>
+        </div>
+        <div class="codex-toast is-hidden" id="codex-toast"></div>
+        <div class="codex-list" id="codex-list"></div>
+      </div>
+    </div>
+
+    <!-- Modal 4: Weekly Leaderboard -->
+    <div class="modal-mask is-hidden" id="modal-rank">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <div class="sheet-title" id="rank-title">逆天改命 · 本周封神战力榜</div>
+          <button class="mini-ghost-btn" id="btn-rank-close" type="button">关闭</button>
+        </div>
+        <div class="rank-mine" id="rank-mine">我的名次：查询中...</div>
+        <div class="rank-list" id="rank-list"></div>
+      </div>
+    </div>
+
+    <!-- Modal 5: 2P Same-Seed Duel P1 -> P2 Handoff Curtain -->
+    <div class="modal-mask is-hidden" id="modal-duel-handoff">
+      <div class="sheet-card duel-handoff-card">
+        <div class="duel-seal-emblem">双人对决 · 交棒</div>
+        <div class="duel-handoff-title" id="handoff-title">玩家一 · 战绩已封存！</div>
+        <div class="duel-handoff-sub" id="handoff-sub"></div>
+        <div class="duel-handoff-tip" id="handoff-tip"></div>
+        <button class="btn-primary-gold" id="btn-handoff-start" type="button">玩家二上场 · 同卡池反杀 →</button>
+        <button class="btn-ghost sheet-close-btn" id="btn-handoff-abort" type="button">改回单人模式</button>
+      </div>
+    </div>
+
+    <!-- Modal 6: 2P Same-Seed Side-by-Side Comparison Scroll -->
+    <div class="modal-mask is-hidden" id="modal-duel-result">
+      <div class="sheet-card duel-result-card">
+        <div class="sheet-head">
+          <div>
+            <div class="sheet-title" id="duel-res-title">双人对决 · 封神对照卷</div>
+            <div class="codex-sub" id="duel-res-code">同命暗码：星·海·剑·龙</div>
+          </div>
+          <button class="mini-ghost-btn" id="btn-duel-close" type="button">关闭</button>
+        </div>
+        <div class="duel-winner-bar" id="duel-winner-bar"></div>
+        <div class="duel-vs-grid">
+          <div class="duel-col" id="duel-col-p1"></div>
+          <div class="duel-col" id="duel-col-p2"></div>
+        </div>
+        <div class="duel-verdict-box" id="duel-verdict-box"></div>
+        <div class="poster-preview-card is-dark" id="duel-poster-card">
+          <button class="poster-thumb-btn" id="btn-duel-poster" type="button" aria-label="展开双人画卷">
+            <canvas class="poster-thumb-canvas" id="duel-poster-canvas" width="720" height="960"></canvas>
+          </button>
+          <div class="poster-preview-meta">
+            <div class="poster-preview-title" id="duel-poster-title">双人对决 · 3:4 对照画卷</div>
+            <div class="poster-preview-hint" id="duel-poster-hint">点击左侧画卷放大长按存图，或一键盖楼晒胜负</div>
+            <div class="poster-btn-row">
+              <button class="btn-growth-primary" id="btn-duel-comment" type="button">晒胜负画卷</button>
+              <button class="btn-poster-save is-dark" id="btn-duel-save" type="button">存图分享</button>
+            </div>
+          </div>
+        </div>
+        <div class="dossier-actions">
+          <button class="btn-primary-gold" id="btn-duel-rematch" type="button">同码再战一局</button>
+          <button class="btn-ghost sheet-close-btn duel-new-btn" id="btn-duel-newseed" type="button">换新暗码</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 7: Online 2-4P Podium -->
+    <div class="modal-mask is-hidden" id="modal-arena-result">
+      <div class="sheet-card arena-result-card">
+        <div class="sheet-head">
+          <div>
+            <div class="sheet-title" id="arena-res-title">百岁封神竞速榜</div>
+            <div class="codex-sub" id="arena-res-sub">全房同命盘并排揭晓</div>
+          </div>
+          <button class="mini-ghost-btn" id="btn-arena-res-close" type="button">关闭</button>
+        </div>
+        <div class="arena-podium-list" id="arena-podium-list"></div>
+        <div class="arena-res-actions">
+          <button class="btn-primary-gold" id="btn-arena-rematch" type="button">同房换盘再战</button>
+          <button class="btn-growth-secondary" id="btn-arena-poster" type="button">展开 3:4 画卷</button>
+        </div>
+        <button class="btn-ghost sheet-close-btn" id="btn-arena-exit" type="button">退出竞速房</button>
+      </div>
+    </div>
+
+    <!-- Modal 8 (Top Layer z=95): Full-Res Archival Poster Lightbox -->
+    <div class="modal-mask modal-elevated is-hidden" id="modal-poster">
+      <div class="sheet-card poster-modal-card">
+        <div class="sheet-head">
+          <div class="sheet-title" id="poster-modal-title">百年封神画卷 · 长按图片保存</div>
+          <button class="mini-ghost-btn" id="btn-poster-close" type="button">关闭</button>
+        </div>
+        <div class="poster-img-stage">
+          <img class="poster-full-img" id="poster-full-img" alt="" />
+        </div>
+        <div class="poster-save-hint" id="poster-save-hint">长按上方 3:4 命运画卷存图，或一键保存到相册 / 发图晒战力！</div>
+        <div class="poster-modal-actions">
+          <button class="btn-growth-primary" id="btn-poster-share-modal" type="button">发图分享</button>
+          <button class="btn-growth-secondary" id="btn-poster-save-modal" type="button">保存到相册</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 9 (Top Layer z=95): Zero-Native-Keyboard Base32 Room Code Keypad -->
+    <div class="modal-mask modal-elevated is-hidden" id="modal-keypad">
+      <div class="sheet-card keypad-card">
+        <div class="sheet-head">
+          <div>
+            <div class="sheet-title" id="keypad-title">输入 4 位在线房号</div>
+            <div class="codex-sub" id="keypad-sub">点选下方按键进房，无需键盘呼出</div>
+          </div>
+          <button class="mini-ghost-btn" id="btn-keypad-close" type="button">关闭</button>
+        </div>
+        <div class="keypad-display" id="keypad-display">_ _ _ _</div>
+        <div class="keypad-error is-hidden" id="keypad-error"></div>
+        <div class="keypad-grid" id="keypad-grid"></div>
+        <div class="keypad-actions">
+          <button class="btn-ghost sheet-close-btn keypad-act-btn" id="btn-keypad-back" type="button">退格</button>
+          <button class="btn-ghost sheet-close-btn keypad-act-btn" id="btn-keypad-clear" type="button">清空</button>
+          <button class="btn-primary-gold keypad-confirm-btn" id="btn-keypad-confirm" type="button">立即进房</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./web-bridge.js"></script>
+  <script src="./online-arena.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="./content.js"></script>
+  <script src="./dynasty-data.js"></script>
+  <script src="./expansion-v42.js"></script>
+  <script src="./poster.js"></script>
+  <script src="./multiplayer.js"></script>
+  <script src="./engine.js"></script>
+  <script src="../../hub-bar.js"></script>
+  <script async src="https://moyuziya.github.io/studio-portfolio/telemetry.js" data-site="yumo-playables"></script>
+</body>
+</html>

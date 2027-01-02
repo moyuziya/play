@@ -1,0 +1,15 @@
+{
+  "pid": 70172,
+  "url": "http://127.0.0.1:56645/review-hub.html",
+  "port": 56645,
+  "title": "20261225-aqua-rings-cn",
+  "started_at": "2027-01-02T10:14:40.486062+00:00",
+  "playtest_entry": "index.html",
+  "coop_coep": false,
+  "detached": true,
+  "counts": {
+    "images": 0,
+    "videos": 0,
+    "audios": 0
+  }
+}
